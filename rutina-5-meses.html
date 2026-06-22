@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rutina 5 Meses — Kettlebell & Fuerza</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+  :root{
+    /* base — fragua / brasa */
+    --bg:#0c0a09; --surface:#15110f; --surface-2:#1e1714;
+    --border:#2b2320; --border-strong:#3d302a;
+    --text:#f3ece2; --muted:#a3958b; --muted-2:#6f635b;
+    /* acentos — fuego dominante */
+    --fire:#ff5a1f; --fire-2:#ff9d3c; --fire-dim:rgba(255,90,31,0.13);
+    --cyan:#3fc6c0; --cyan-dim:rgba(63,198,192,0.12);
+    --yellow:#f5b13a; --yellow-dim:rgba(245,177,58,0.12);
+    --purple:#b48cff; --purple-dim:rgba(180,140,255,0.13);
+    --green:#5ec468; --green-dim:rgba(94,196,104,0.13);
+    /* sistema */
+    --maxw:1600px;
+    --gutter:clamp(14px,3vw,28px);
+    --radius:16px; --radius-md:12px; --radius-sm:8px;
+    --ease:cubic-bezier(.4,0,.2,1);
+    --shadow-card:0 1px 2px rgba(0,0,0,.5),0 16px 40px -18px rgba(0,0,0,.85);
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --display:'Big Shoulders Display','Hanken Grotesk',sans-serif;
+    --mono:'Space Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:#070504;scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    position:relative;background:var(--bg);color:var(--text);font-family:var(--sans);
+    font-size:15px;line-height:1.6;min-height:100vh;
+    max-width:var(--maxw);margin-inline:auto;
+    box-shadow:0 0 0 1px var(--border),0 0 130px rgba(0,0,0,.75);
+  }
+  body::before{content:'';position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+  ::selection{background:var(--fire);color:#0c0a09;}
+  *::-webkit-scrollbar{height:6px;width:6px;}
+  *::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px;}
+  *::-webkit-scrollbar-track{background:transparent;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;overflow:hidden;border-bottom:1px solid var(--border);
+    padding:clamp(40px,7vw,76px) var(--gutter) clamp(28px,4vw,42px);
+    background:
+      radial-gradient(130% 150% at 90% -30%,rgba(255,90,31,.30),transparent 52%),
+      radial-gradient(90% 130% at -8% 115%,rgba(255,157,60,.10),transparent 55%),
+      linear-gradient(165deg,#150d08,#0c0a09 62%,#0a0807);
+  }
+  .hero::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.06;
+    background-image:linear-gradient(var(--border-strong) 1px,transparent 1px),linear-gradient(90deg,var(--border-strong) 1px,transparent 1px);
+    background-size:54px 54px;
+    -webkit-mask-image:radial-gradient(120% 80% at 82% 0%,#000,transparent 72%);
+    mask-image:radial-gradient(120% 80% at 82% 0%,#000,transparent 72%);}
+  .hero>*{position:relative;z-index:1;}
+  .hero-label{display:inline-flex;align-items:center;gap:11px;font-family:var(--mono);font-size:11px;color:var(--fire-2);letter-spacing:4px;text-transform:uppercase;margin-bottom:18px;animation:rise .7s var(--ease) both;}
+  .hero-label::before{content:'';width:36px;height:2px;background:linear-gradient(90deg,var(--fire),transparent);}
+  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,11vw,108px);line-height:.85;letter-spacing:.005em;text-transform:uppercase;animation:rise .8s .07s var(--ease) both;}
+  .hero h1 span{display:inline-block;background:linear-gradient(100deg,var(--fire) 8%,var(--fire-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flicker 4s var(--ease) infinite;}
+  .hero-sub{font-family:var(--mono);color:var(--muted);font-size:clamp(11px,1.9vw,13px);line-height:1.75;margin-top:22px;max-width:72ch;letter-spacing:.2px;animation:rise .8s .15s var(--ease) both;}
+  @keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+  @keyframes flicker{0%,100%{filter:drop-shadow(0 0 24px rgba(255,90,31,.30));}45%{filter:drop-shadow(0 0 36px rgba(255,90,31,.55));}55%{filter:drop-shadow(0 0 30px rgba(255,140,50,.45));}}
+
+  /* ===== STATS ===== */
+  .stats-bar{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--border);background:var(--surface);}
+  .stat{padding:14px var(--gutter);border-right:1px solid var(--border);transition:background .2s var(--ease);}
+  .stat:last-child{border-right:none;}
+  .stat:hover{background:var(--surface-2);}
+  .stat-label{font-family:var(--mono);font-size:10px;color:var(--muted-2);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:5px;}
+  .stat-value{font-family:var(--display);font-size:clamp(21px,2.5vw,28px);font-weight:700;letter-spacing:.01em;white-space:nowrap;}
+  .stat-value.fire{color:var(--fire);}
+  .stat-value.cyan{color:var(--cyan);}
+  .stat-value.green{color:var(--green);}
+
+  /* ===== TABS (sticky) ===== */
+  .tabs{position:sticky;top:0;z-index:30;display:flex;gap:4px;padding:0 var(--gutter);
+    overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;
+    background:rgba(12,12,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{flex:0 0 auto;scroll-snap-align:start;padding:13px 15px;font-size:13px;font-weight:500;
+    color:var(--muted);cursor:pointer;background:none;border:none;font-family:var(--sans);
+    border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s var(--ease),border-color .15s var(--ease);}
+  .tab:hover{color:var(--text);}
+  .tab.active{color:var(--fire);border-bottom-color:var(--fire);}
+  .tab:focus-visible{outline:2px solid var(--cyan);outline-offset:-4px;border-radius:6px;}
+
+  /* ===== CONTENT ===== */
+  .content{padding:clamp(20px,3.5vw,32px) var(--gutter) 72px;}
+  .section{display:none;}
+  .section.active{display:block;animation:fade .35s var(--ease);}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  h3{font-family:var(--display);font-size:clamp(21px,3vw,28px);font-weight:700;margin:36px 0 14px;letter-spacing:.012em;text-transform:uppercase;color:var(--text);display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;}
+  h3:first-child{margin-top:0;}
+  h4{font-size:13px;font-weight:700;margin-bottom:6px;color:var(--text);}
+  p{color:var(--muted);font-size:13.5px;margin-bottom:8px;}
+
+  /* ===== ALERTS ===== */
+  .alert{position:relative;border-radius:var(--radius-md);padding:13px 15px 13px 17px;margin-bottom:14px;display:flex;gap:11px;align-items:flex-start;font-size:12.5px;line-height:1.55;border:1px solid;overflow:hidden;}
+  .alert::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+  .alert.warn{background:var(--yellow-dim);border-color:rgba(247,203,46,.22);} .alert.warn::before{background:var(--yellow);}
+  .alert.info{background:var(--cyan-dim);border-color:rgba(31,231,205,.2);} .alert.info::before{background:var(--cyan);}
+  .alert.danger{background:var(--fire-dim);border-color:rgba(255,86,56,.25);} .alert.danger::before{background:var(--fire);}
+  .alert.success{background:var(--green-dim);border-color:rgba(54,209,111,.22);} .alert.success::before{background:var(--green);}
+  .alert strong{color:var(--text);}
+  .alert-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+
+  /* ===== TABLES ===== */
+  .ex-table{width:100%;border-collapse:collapse;margin-top:10px;}
+  .ex-table th{text-align:left;padding:9px 11px;font-family:var(--mono);font-size:10px;color:var(--muted-2);text-transform:uppercase;letter-spacing:1.2px;border-bottom:1px solid var(--border-strong);white-space:nowrap;}
+  .ex-table td{padding:10px 11px;font-size:12.5px;border-bottom:1px solid var(--border);vertical-align:top;}
+  .ex-table tr:last-child td{border-bottom:none;}
+  .ex-table tbody tr{transition:background .12s var(--ease);}
+  .ex-table tbody tr:hover td{background:rgba(255,255,255,.025);}
+
+  .divider{border:none;border-top:1px solid var(--border);margin:24px 0;}
+
+  /* ===== CHIPS / BADGES ===== */
+  .chip{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:600;font-family:var(--mono);letter-spacing:.3px;}
+  .chip.kb{background:var(--fire-dim);color:var(--fire);}
+  .chip.bw{background:var(--cyan-dim);color:var(--cyan);}
+  .chip.core{background:var(--yellow-dim);color:var(--yellow);}
+  .chip.lat{background:var(--purple-dim);color:var(--purple);}
+
+  .badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+  .badge{padding:3px 11px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid;}
+  .badge.fire{color:var(--fire);border-color:rgba(255,86,56,.3);background:var(--fire-dim);}
+  .badge.cyan{color:var(--cyan);border-color:rgba(31,231,205,.3);background:var(--cyan-dim);}
+  .badge.yellow{color:var(--yellow);border-color:rgba(247,203,46,.3);background:var(--yellow-dim);}
+  .badge.purple{color:var(--purple);border-color:rgba(168,132,255,.3);background:var(--purple-dim);}
+  .badge.green{color:var(--green);border-color:rgba(54,209,111,.3);background:var(--green-dim);}
+
+  /* ===== EXERCISE CARDS ===== */
+  .ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px;}
+  .ex-card{position:relative;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--surface);transition:transform .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease);}
+  .ex-card:hover{transform:translateY(-3px);border-color:var(--border-strong);box-shadow:var(--shadow-card);}
+  .ex-img{width:100%;height:200px;background:linear-gradient(135deg,#0e0e1a,#16161f);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--border);overflow:hidden;}
+  .ex-img img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .3s var(--ease);}
+  .ex-card:hover .ex-img img{transform:scale(1.05);}
+  .ex-img-placeholder{width:100%;min-height:148px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;background:linear-gradient(135deg,#0e0e1a,#16161f);border-bottom:1px solid var(--border);}
+  .ex-img-placeholder .ex-emoji{font-size:42px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));}
+  .ex-img-placeholder .ex-pname{font-size:10px;color:var(--muted);font-family:var(--mono);letter-spacing:.5px;text-align:center;}
+  .ex-info{padding:13px 15px;}
+  .ex-name{font-weight:600;font-size:13.5px;margin-bottom:4px;}
+  .ex-muscle{font-size:11px;color:var(--muted);margin-bottom:7px;}
+  .ex-sets{font-family:var(--mono);font-size:11px;color:var(--fire);font-weight:500;}
+  .ex-tip{font-size:11.5px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--border);line-height:1.5;}
+
+  /* ===== CALENDAR ===== */
+  .cal-week{margin-bottom:14px;}
+  .cal-week-label{font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:7px;}
+  .cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+  .cal-day{border-radius:var(--radius-sm);padding:9px 5px;text-align:center;border:1px solid var(--border);min-height:66px;display:flex;flex-direction:column;gap:3px;transition:transform .12s var(--ease);}
+  .cal-day:hover{transform:scale(1.05);}
+  .cal-day-name{font-family:var(--mono);font-size:9px;color:var(--muted-2);text-transform:uppercase;}
+  .cal-day-num{font-size:14px;font-weight:700;}
+  .cal-day-tag{font-size:8.5px;border-radius:4px;padding:2px 4px;font-weight:600;margin-top:auto;line-height:1.25;}
+  .cal-kb{background:rgba(255,86,56,.06);border-color:rgba(255,86,56,.35);}
+  .cal-kb .cal-day-num{color:var(--fire);}
+  .cal-kb .cal-day-tag{background:var(--fire-dim);color:var(--fire);}
+  .cal-rest{background:#0a0a10;border-color:var(--border);}
+  .cal-rest .cal-day-num{color:var(--muted);}
+  .cal-rest .cal-day-tag{background:#1a1a28;color:var(--muted);}
+  .cal-hiit{background:rgba(168,132,255,.06);border-color:rgba(168,132,255,.35);}
+  .cal-hiit .cal-day-num{color:var(--purple);}
+  .cal-hiit .cal-day-tag{background:var(--purple-dim);color:var(--purple);}
+  .cal-china{background:rgba(247,203,46,.06);border-color:rgba(247,203,46,.35);}
+  .cal-china .cal-day-num{color:var(--yellow);}
+  .cal-china .cal-day-tag{background:var(--yellow-dim);color:var(--yellow);}
+  .cal-active{background:rgba(31,231,205,.05);border-color:rgba(31,231,205,.35);}
+  .cal-active .cal-day-num{color:var(--cyan);}
+  .cal-active .cal-day-tag{background:var(--cyan-dim);color:var(--cyan);}
+
+  /* ===== WORK STRATEGY ===== */
+  .time-block{border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;margin-bottom:9px;transition:border-color .15s var(--ease);}
+  .time-block:hover{border-color:var(--border-strong);}
+  .time-block-header{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:11px 15px;background:var(--surface);}
+  .time-label{font-family:var(--mono);font-size:11px;color:var(--cyan);min-width:92px;font-weight:500;}
+  .time-title{font-weight:600;font-size:13px;flex:1;min-width:150px;}
+  .time-chip{padding:3px 9px;border-radius:5px;font-size:10px;font-weight:600;font-family:var(--mono);letter-spacing:.3px;}
+  .time-body{padding:11px 15px;font-size:12.5px;color:var(--muted);background:var(--bg);}
+  .time-body ul{list-style:none;}
+  .time-body ul li{padding:3px 0;display:flex;gap:8px;}
+  .time-body ul li::before{content:'→';color:var(--fire);flex-shrink:0;opacity:.65;}
+
+  /* ===== POMODORO VISUAL ===== */
+  .pomo-row{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;}
+  .pomo-block{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;border:1px solid;}
+  .pomo-work{background:var(--cyan-dim);border-color:rgba(31,231,205,.3);}
+  .pomo-move{background:var(--fire-dim);border-color:rgba(255,86,56,.4);}
+  .pomo-rest{background:var(--purple-dim);border-color:rgba(168,132,255,.3);}
+
+  .prog-row{margin-bottom:12px;}
+  .prog-label{display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px;}
+  .prog-bar{height:6px;background:var(--border);border-radius:99px;overflow:hidden;}
+  .prog-fill{height:100%;border-radius:99px;}
+
+  /* ===== PHASE TIMELINE ===== */
+  .timeline{display:flex;flex-direction:column;gap:5px;margin-bottom:20px;}
+  .phase{border-radius:var(--radius-md);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:border-color .15s var(--ease);}
+  .phase:hover{border-color:var(--border-strong);}
+  .phase-header{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--surface);}
+  .phase-num{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:28px;}
+  .phase-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+  .phase-title{font-weight:600;font-size:14px;flex:1;}
+  .phase-dates{font-family:var(--mono);font-size:10px;color:var(--muted);}
+  .phase-tag{padding:3px 9px;border-radius:99px;font-size:10px;font-weight:600;}
+  .phase-body{padding:0 18px;max-height:0;overflow:hidden;transition:max-height .3s var(--ease),padding .2s;background:var(--bg);}
+  .phase-body.open{max-height:800px;padding:16px 18px;}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:780px){
+    .stats-bar{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(134px,1fr);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
+    .stats-bar::-webkit-scrollbar{display:none;}
+    .stat{scroll-snap-align:start;}
+  }
+  @media(max-width:600px){
+    body{font-size:13.5px;}
+    .ex-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
+    .ex-img-placeholder .ex-emoji{font-size:36px;}
+    .cal-days{gap:3px;}
+    .cal-day{padding:6px 3px;min-height:58px;}
+    .cal-day-num{font-size:12px;}
+    .cal-day-tag{font-size:8px;}
+    .ex-table th,.ex-table td{padding:8px 7px;font-size:11.5px;}
+    .time-label{min-width:100%;}
+  }
+  @media(max-width:380px){
+    .ex-grid{grid-template-columns:1fr;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}
+  }
+
+  /* ================= HOY · DASHBOARD ================= */
+  .day-nav{display:flex;align-items:center;gap:10px;margin-bottom:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px 12px;}
+  .nav-arrow{width:40px;height:40px;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;flex:0 0 auto;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:10px;cursor:pointer;transition:all .15s var(--ease);}
+  .nav-arrow:hover{border-color:var(--fire);color:var(--fire);}
+  .day-nav-center{flex:1;text-align:center;min-width:0;}
+  .day-weekday{font-family:var(--display);font-size:clamp(21px,3vw,27px);font-weight:700;letter-spacing:.02em;text-transform:uppercase;}
+  .day-date{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:capitalize;margin-top:1px;}
+  .day-today-btn{padding:9px 16px;font-size:14px;font-weight:700;flex:0 0 auto;background:var(--surface-2);border:1px solid var(--border);color:var(--text);border-radius:10px;cursor:pointer;font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;transition:all .15s var(--ease);}
+  .day-today-btn:hover{border-color:var(--cyan);color:var(--cyan);}
+  .day-today-btn.is-today{opacity:.35;pointer-events:none;}
+
+  .day-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,500px);gap:20px;align-items:start;}
+  .day-left{min-width:0;}
+  .day-right{position:sticky;top:62px;}
+
+  .routine-head{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 16px 14px 20px;margin-bottom:14px;background:linear-gradient(135deg,var(--surface),var(--surface-2));}
+  .routine-head::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--fire));}
+  .routine-type{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent,var(--fire));margin-bottom:5px;}
+  .routine-title{font-family:var(--display);font-size:clamp(19px,2.4vw,23px);font-weight:700;letter-spacing:.02em;text-transform:uppercase;}
+  .routine-meta{font-size:12px;color:var(--muted);margin-top:4px;}
+
+  .progress-wrap{display:flex;align-items:center;gap:14px;margin-bottom:16px;}
+  .progress-ring{position:relative;width:56px;height:56px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--green) calc(var(--p,0)*1%),var(--border) 0);}
+  .progress-ring::before{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--bg);}
+  .progress-ring span{position:relative;font-family:var(--mono);font-size:12px;font-weight:700;}
+  .progress-text{font-size:12.5px;color:var(--muted);line-height:1.45;}
+  .progress-text b{color:var(--text);font-size:13px;}
+
+  .ex-list{display:flex;flex-direction:column;gap:8px;}
+  .ex-row{display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;background:var(--surface);cursor:pointer;transition:transform .12s var(--ease),border-color .12s var(--ease),background .12s var(--ease);}
+  .ex-row:hover{border-color:var(--border-strong);transform:translateX(2px);}
+  .ex-row.selected{border-color:var(--fire);background:var(--surface-2);box-shadow:inset 3px 0 0 var(--fire);}
+  .ex-row.done{opacity:.55;}
+  .ex-row.done .ex-row-name{text-decoration:line-through;color:var(--muted);}
+  .ex-check{width:25px;height:25px;border-radius:7px;border:2px solid var(--border-strong);flex:0 0 auto;display:flex;align-items:center;justify-content:center;cursor:pointer;background:transparent;padding:0;transition:all .15s var(--ease);}
+  .ex-check:hover{border-color:var(--green);}
+  .ex-check.checked{background:var(--green);border-color:var(--green);}
+  .ex-check.checked::after{content:'✓';color:#04130a;font-size:14px;font-weight:800;}
+  .ex-row-thumb{width:44px;height:44px;border-radius:8px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);}
+  .ex-row-thumb img{width:100%;height:100%;object-fit:cover;}
+  .ex-row-body{flex:1;min-width:0;}
+  .ex-row-name{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;}
+  .ex-row-sets{font-family:var(--mono);font-size:11px;color:var(--fire);margin-top:2px;}
+  .ex-row.done .ex-row-sets{color:var(--muted-2);}
+  .ex-row-chevron{color:var(--muted-2);font-size:18px;flex:0 0 auto;}
+
+  .detail-card{border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--surface);box-shadow:var(--shadow-card);}
+  .detail-img{width:100%;min-height:240px;background:radial-gradient(120% 120% at 50% 28%,#1d1410,#0d0a09);display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--border);padding:10px;}
+  .detail-img img{width:100%;height:auto;max-height:76vh;object-fit:contain;display:block;border-radius:7px;}
+  .detail-emoji{font-size:74px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5));}
+  .detail-body{padding:16px;}
+  .detail-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+  .detail-name{font-family:var(--display);font-size:clamp(21px,2.6vw,26px);font-weight:700;letter-spacing:.015em;text-transform:uppercase;margin-bottom:6px;line-height:1;}
+  .detail-sets{font-family:var(--mono);font-size:13px;color:var(--fire);font-weight:600;margin-bottom:8px;}
+  .detail-muscle{font-size:12px;color:var(--muted);margin-bottom:12px;}
+  .detail-tip{font-size:12.5px;color:var(--text);background:var(--fire-dim);border:1px solid rgba(255,90,31,.22);border-radius:9px;padding:10px 12px;line-height:1.5;}
+  .detail-done-btn{margin-top:14px;width:100%;padding:13px;border-radius:10px;border:1px solid var(--green);background:var(--green-dim);color:var(--green);font-weight:700;font-size:15px;cursor:pointer;font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;transition:all .15s var(--ease);}
+  .detail-done-btn:hover{background:var(--green);color:#04130a;}
+  .detail-done-btn.is-done{background:var(--green);color:#04130a;}
+  .detail-close{display:none;}
+
+  .storage-note{margin-top:20px;font-family:var(--mono);font-size:10px;color:var(--muted-2);text-align:center;}
+
+  /* tab primaria + etiqueta referencia */
+  .tab.tab-primary{margin:6px 4px 6px 0;padding:8px 18px;border:1px solid var(--border-strong);border-radius:999px;color:var(--fire-2);font-weight:700;letter-spacing:.02em;}
+  .tab.tab-primary:hover{border-color:var(--fire);color:var(--fire-2);}
+  .tab.tab-primary.active{color:#160d07;background:linear-gradient(100deg,var(--fire),var(--fire-2));border-color:transparent;box-shadow:0 4px 18px -4px rgba(255,90,31,.5);}
+  .tab-sep{flex:0 0 auto;align-self:center;width:1px;height:18px;background:var(--border-strong);margin:0 2px;}
+  .tab-ref-label{flex:0 0 auto;align-self:center;font-family:var(--mono);font-size:9px;color:var(--muted-2);text-transform:uppercase;letter-spacing:1px;}
+
+  .detail-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:55;}
+
+  /* móvil: panel de detalle = bottom sheet */
+  @media(max-width:860px){
+    .day-grid{grid-template-columns:1fr;}
+    .day-right{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:60;transform:translateY(110%);transition:transform .3s var(--ease);max-height:88vh;overflow-y:auto;background:var(--bg);border-top:1px solid var(--border-strong);border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.6);}
+    .day-right.open{transform:translateY(0);}
+    .detail-card{border:none;border-radius:0;box-shadow:none;}
+    .detail-img{min-height:180px;}
+    .detail-img img{max-height:58vh;}
+    .detail-close{display:flex;align-items:center;justify-content:center;gap:8px;position:sticky;top:0;width:100%;padding:12px;background:var(--bg);border:none;border-bottom:1px solid var(--border);color:var(--muted);cursor:pointer;font-family:var(--sans);font-size:13px;font-weight:600;}
+    .detail-backdrop.open{display:block;}
+  }
+</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Plan de Entrenamiento · 5 Meses</div>
+  <h1>Kettlebell + Core + <span>Fuego</span></h1>
+  <div class="hero-sub">KB + Rutina TikTok 6 Moves · Core/Laterales integrado · Burpees en ayunas · Trabajo Remoto Strategy · Jun→Nov 2026</div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-label">Duración</div><div class="stat-value fire">5 meses</div></div>
+  <div class="stat"><div class="stat-label">Burpees ayunas</div><div class="stat-value fire">100/día</div></div>
+  <div class="stat"><div class="stat-label">Comidas</div><div class="stat-value">2×/día</div></div>
+  <div class="stat"><div class="stat-label">China</div><div class="stat-value cyan">20–31 Jul</div></div>
+  <div class="stat"><div class="stat-label">TikTok 6 moves</div><div class="stat-value green">Sáb</div></div>
+</div>
+
+<div class="tabs" role="tablist">
+  <button class="tab tab-primary active" onclick="showTab('hoy',this)">🏠 Hoy</button>
+  <span class="tab-sep"></span>
+  <span class="tab-ref-label">Referencia</span>
+  <button class="tab" onclick="showTab('fase1',this)">📋 Plan</button>
+  <button class="tab" onclick="showTab('ejercicios',this)">📸 Ejercicios</button>
+  <button class="tab" onclick="showTab('calendario',this)">📅 Calendario</button>
+  <button class="tab" onclick="showTab('china',this)">✈️ China</button>
+  <button class="tab" onclick="showTab('trabajo',this)">💻 Trabajo</button>
+  <button class="tab" onclick="showTab('nutricion',this)">🥗 Nutrición</button>
+</div>
+
+<div class="content">
+
+<!-- ===== HOY · DASHBOARD FUNCIONAL ===== -->
+<div class="section active" id="tab-hoy">
+  <div class="day-nav">
+    <button class="nav-arrow" id="prevDay" aria-label="Día anterior">‹</button>
+    <div class="day-nav-center">
+      <div class="day-weekday" id="dWeek">—</div>
+      <div class="day-date" id="dDate">—</div>
+    </div>
+    <button class="nav-arrow" id="nextDay" aria-label="Día siguiente">›</button>
+    <button class="day-today-btn" id="todayBtn">Hoy</button>
+  </div>
+  <div class="day-grid">
+    <div class="day-left">
+      <div class="routine-head" id="routineHead"></div>
+      <div class="progress-wrap" id="progressWrap"></div>
+      <div class="ex-list" id="exList"></div>
+    </div>
+    <aside class="day-right" id="detailPanel"></aside>
+  </div>
+  <div class="storage-note" id="storageNote"></div>
+</div>
+<div class="detail-backdrop" id="detailBackdrop"></div>
+
+<!-- ===== PLAN SEMANAL · referencia ===== -->
+<div class="section" id="tab-fase1">
+
+  <div class="alert danger">
+    <div class="alert-icon">☀️</div>
+    <div><strong>PROTOCOLO BURPEES:</strong> 100 burpees en ayunas TODOS los días al despertar, antes de comer. Esto es lo primero que haces cada mañana. Después: desayuno → entreno KB. Los burpees van solos, no mezclar con el entreno KB.</div>
+  </div>
+
+  <div class="alert info">
+    <div class="alert-icon">ℹ️</div>
+    <div><strong>21 Jun → 19 Jul · 4 semanas.</strong> Core y laterales con KB/mancuerna integrados al final de cada sesión. Sábado: Rutina TikTok "6 Moves 15 Min" de <strong>deee_lab</strong>.</div>
+  </div>
+
+  <h3>Estructura Semanal Integrada</h3>
+
+  <!-- LUNES -->
+  <div style="border:1px solid rgba(255,77,46,0.3);border-radius:10px;overflow:hidden;margin-bottom:10px;">
+    <div style="background:var(--fire-dim);padding:10px 16px;display:flex;align-items:center;gap:10px;">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--fire);">LUNES</span>
+      <strong style="font-size:13px;">🔥 Full Body A + Core Frontal</strong>
+      <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">~50 min</span>
+    </div>
+    <table class="ex-table" style="margin-top:0;">
+      <thead><tr><th>Bloque</th><th>Ejercicio</th><th>Series × Reps</th><th>Descanso</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip kb">KB</span></td><td>KB Swing 2 manos</td><td>4×15</td><td>60s</td></tr>
+        <tr><td><span class="chip kb">KB</span></td><td>Goblet Squat</td><td>4×12</td><td>60s</td></tr>
+        <tr><td><span class="chip kb">KB</span></td><td>KB Row 1 brazo</td><td>4×10 c/lado</td><td>60s</td></tr>
+        <tr><td><span class="chip kb">KB</span></td><td>KB Press militar</td><td>4×10</td><td>60s</td></tr>
+        <tr style="background:rgba(245,196,0,0.04)"><td><span class="chip core">CORE</span></td><td>KB Turkish Get-Up</td><td>3×5 c/lado</td><td>75s</td></tr>
+        <tr style="background:rgba(245,196,0,0.04)"><td><span class="chip core">CORE</span></td><td>Hollow Body Hold</td><td>3×30s</td><td>30s</td></tr>
+        <tr style="background:rgba(245,196,0,0.04)"><td><span class="chip core">CORE</span></td><td>Ab Wheel (KB como soporte si no hay rueda)</td><td>4×10</td><td>45s</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MARTES -->
+  <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:10px;">
+    <div style="background:#0a0a10;padding:10px 16px;display:flex;align-items:center;gap:10px;">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">MARTES</span>
+      <strong style="font-size:13px;color:var(--muted);">🚶 Recuperación activa <span style="color:var(--fire);font-size:11px;">+ 100 burpees (mañana en ayunas)</span></strong>
+      <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">20 min</span>
+    </div>
+  </div>
+
+  <!-- MIÉRCOLES -->
+  <div style="border:1px solid rgba(155,109,255,0.3);border-radius:10px;overflow:hidden;margin-bottom:10px;">
+    <div style="background:var(--purple-dim);padding:10px 16px;display:flex;align-items:center;gap:10px;">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--purple);">MIÉRCOLES</span>
+      <strong style="font-size:13px;">⚡ Full Body B + Laterales KB</strong>
+      <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">~50 min</span>
+    </div>
+    <table class="ex-table" style="margin-top:0;">
+      <thead><tr><th>Bloque</th><th>Ejercicio</th><th>Series × Reps</th><th>Descanso</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip kb">KB</span></td><td>KB Swing 1 mano</td><td>4×12 c/lado</td><td>60s</td></tr>
+        <tr><td><span class="chip kb">KB</span></td><td>KB Romanian Deadlift</td><td>4×10</td><td>60s</td></tr>
+        <tr><td><span class="chip kb">KB</span></td><td>KB Clean</td><td>4×8 c/lado</td><td>60s</td></tr>
+        <tr><td><span class="chip kb">KB</span></td><td>Push-up con peso en espalda</td><td>4×12</td><td>60s</td></tr>
+        <tr style="background:rgba(155,109,255,0.04)"><td><span class="chip lat">LAT</span></td><td>KB Windmill</td><td>3×8 c/lado</td><td>60s</td></tr>
+        <tr style="background:rgba(155,109,255,0.04)"><td><span class="chip lat">LAT</span></td><td>KB Side Bend (oblicuo)</td><td>3×15 c/lado</td><td>45s</td></tr>
+        <tr style="background:rgba(155,109,255,0.04)"><td><span class="chip lat">LAT</span></td><td>Russian Twist KB pesado</td><td>3×20</td><td>45s</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- JUEVES -->
+  <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:10px;">
+    <div style="background:#0a0a10;padding:10px 16px;display:flex;align-items:center;gap:10px;">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">JUEVES</span>
+      <strong style="font-size:13px;color:var(--muted);">🚶 Recuperación activa <span style="color:var(--fire);font-size:11px;">+ 100 burpees (mañana en ayunas)</span></strong>
+      <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">20 min</span>
+    </div>
+  </div>
+
+  <!-- VIERNES -->
+  <div style="border:1px solid rgba(0,229,200,0.3);border-radius:10px;overflow:hidden;margin-bottom:10px;">
+    <div style="background:var(--cyan-dim);padding:10px 16px;display:flex;align-items:center;gap:10px;">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cyan);">VIERNES</span>
+      <strong style="font-size:13px;">💪 Fuerza + Core 360°</strong>
+      <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">~55 min</span>
+    </div>
+    <table class="ex-table" style="margin-top:0;">
+      <thead><tr><th>Bloque</th><th>Ejercicio</th><th>Series × Reps</th><th>Descanso</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip kb">KB</span></td><td>KB Front Squat</td><td>4×10</td><td>75s</td></tr>
+        <tr><td><span class="chip kb">KB</span></td><td>Farmer Walk pesado</td><td>4×30m</td><td>60s</td></tr>
+        <tr><td><span class="chip kb">KB</span></td><td>KB Thruster</td><td>4×8</td><td>75s</td></tr>
+        <tr style="background:rgba(0,229,200,0.04)"><td><span class="chip core">CORE</span></td><td>Dead Bug (lento)</td><td>3×12 c/lado</td><td>30s</td></tr>
+        <tr style="background:rgba(0,229,200,0.04)"><td><span class="chip core">CORE</span></td><td>Leg Raise colgado</td><td>3×12</td><td>45s</td></tr>
+        <tr style="background:rgba(155,109,255,0.04)"><td><span class="chip lat">LAT</span></td><td>KB Halo (rotación)</td><td>3×10 c/dir</td><td>30s</td></tr>
+        <tr style="background:rgba(155,109,255,0.04)"><td><span class="chip lat">LAT</span></td><td>Plank toque de hombro</td><td>3×20 toques</td><td>30s</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SÁBADO -->
+  <div style="border:1px solid rgba(34,197,94,0.4);border-radius:10px;overflow:hidden;margin-bottom:10px;">
+    <div style="background:var(--green-dim);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--green);">SÁBADO</span>
+      <strong style="font-size:13px;">⚡ Rutina TikTok: ONE KB · 6 MOVES · 15 MIN</strong>
+      <span style="font-size:10px;color:var(--muted);">@deee_lab</span>
+      <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">~35 min total</span>
+    </div>
+    <div style="padding:10px 14px;background:rgba(34,197,94,0.03);font-size:12px;color:var(--muted);border-bottom:1px solid var(--border);">
+      <strong style="color:var(--green);">Formato:</strong> 3 rondas · 30s trabajo · 30s descanso por ejercicio · sin cambiar de KB
+    </div>
+    <table class="ex-table" style="margin-top:0;">
+      <thead><tr><th>#</th><th>Ejercicio</th><th>Trabajo / Descanso</th><th>Músculo principal</th></tr></thead>
+      <tbody>
+        <tr style="background:rgba(34,197,94,0.03)">
+          <td style="color:var(--green);font-weight:700;font-family:'JetBrains Mono',monospace;">1</td>
+          <td><strong>Squat Over Shoulder</strong><br><span style="font-size:10px;color:var(--muted);">Sentadilla + lanzar KB al hombro alternado</span></td>
+          <td><span style="color:var(--green);font-family:'JetBrains Mono',monospace;">30s · 30s</span></td>
+          <td>Cuádriceps · glúteos · hombros</td>
+        </tr>
+        <tr>
+          <td style="color:var(--green);font-weight:700;font-family:'JetBrains Mono',monospace;">2</td>
+          <td><strong>Curl to Front Raise</strong><br><span style="font-size:10px;color:var(--muted);">Curl de bíceps + elevación frontal encadenados</span></td>
+          <td><span style="color:var(--green);font-family:'JetBrains Mono',monospace;">30s · 30s</span></td>
+          <td>Bíceps · deltoides anterior</td>
+        </tr>
+        <tr style="background:rgba(34,197,94,0.03)">
+          <td style="color:var(--green);font-weight:700;font-family:'JetBrains Mono',monospace;">3</td>
+          <td><strong>Clean to Halo</strong><br><span style="font-size:10px;color:var(--muted);">Clean → KB rodea la cabeza en halo</span></td>
+          <td><span style="color:var(--green);font-family:'JetBrains Mono',monospace;">30s · 30s</span></td>
+          <td>Cadena posterior · oblicuos · hombros</td>
+        </tr>
+        <tr>
+          <td style="color:var(--green);font-weight:700;font-family:'JetBrains Mono',monospace;">4</td>
+          <td><strong>Upright Row to Squat Front Raise</strong><br><span style="font-size:10px;color:var(--muted);">Remo de pie + sentadilla + elevación frontal</span></td>
+          <td><span style="color:var(--green);font-family:'JetBrains Mono',monospace;">30s · 30s</span></td>
+          <td>Trapecio · deltoides · cuádriceps</td>
+        </tr>
+        <tr style="background:rgba(34,197,94,0.03)">
+          <td style="color:var(--green);font-weight:700;font-family:'JetBrains Mono',monospace;">5</td>
+          <td><strong>Bent-Over Row</strong><br><span style="font-size:10px;color:var(--muted);">Remo inclinado con KB, agarre bajo</span></td>
+          <td><span style="color:var(--green);font-family:'JetBrains Mono',monospace;">30s · 30s</span></td>
+          <td>Espalda media · bíceps · core</td>
+        </tr>
+        <tr>
+          <td style="color:var(--green);font-weight:700;font-family:'JetBrains Mono',monospace;">6</td>
+          <td><strong>Seated Halo Press Out</strong><br><span style="font-size:10px;color:var(--muted);">Sentado en suelo: halo + press al frente</span></td>
+          <td><span style="color:var(--green);font-family:'JetBrains Mono',monospace;">30s · 30s</span></td>
+          <td>Core · oblicuos · hombros · estabilidad</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="padding:10px 14px;font-size:12px;background:rgba(34,197,94,0.04);">
+      <strong style="color:var(--green);">→ 3 rondas completas = ~18 min.</strong> Descansa 2 min entre rondas. Después: <span style="color:var(--fire)">Finisher HIIT</span> — KB Swing ×20 + Russian Twist ×20 + Mountain Climber ×30 · 3 rondas sin parar.
+    </div>
+  </div>
+
+  <!-- DOMINGO -->
+  <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:10px;">
+    <div style="background:#0a0a10;padding:10px 16px;">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">DOMINGO — </span>
+      <strong style="font-size:13px;color:var(--muted);">Descanso total · caminata 30 min</strong>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h3>Progresión 4 semanas</h3>
+  <table class="ex-table">
+    <thead><tr><th>Semana</th><th>KB</th><th>Core/Laterales</th><th>Burpees</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>3×12, carga media</td><td>3×10, técnica</td><td>10×10 · 60s</td></tr>
+      <tr><td>2</td><td>4×12, +10%</td><td>3×12</td><td>5×20 · 45s</td></tr>
+      <tr><td>3</td><td>4×10, +15%</td><td>4×10</td><td>4×25 · 30s</td></tr>
+      <tr><td>4</td><td>5×8, máximo</td><td>4×12 con más peso</td><td>2×50 o 100 seguidos</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===== EJERCICIOS CON IMÁGENES ===== -->
+<div class="section" id="tab-ejercicios">
+
+  <div class="alert info">
+    <div class="alert-icon">📸</div>
+    <div>Ejercicios organizados por categoría: <strong>KB Principal · Rutina TikTok 6 Moves · Core Frontal · Laterales & Oblicuos</strong>. Cada card incluye músculo objetivo y tip clave.</div>
+  </div>
+
+  <!-- BURPEES PROTOCOL CARD -->
+  <div style="border:1px solid rgba(255,77,46,0.5);border-radius:10px;padding:16px;margin-bottom:16px;background:var(--fire-dim);">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <span style="font-size:24px;">☀️</span>
+      <div>
+        <div style="font-weight:700;font-size:14px;">100 Burpees en Ayunas — Protocolo diario</div>
+        <div style="font-size:11px;color:var(--muted);">Todos los días · Al despertar · Antes de comer</div>
+      </div>
+    </div>
+    <table class="ex-table" style="margin-top:0;">
+      <thead><tr><th>Semana</th><th>Cómo hacerlos</th><th>Por qué funciona</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>10 series × 10 reps · 60s descanso</td><td>Glucógeno vacío → el cuerpo usa grasa de inmediato</td></tr>
+        <tr><td>2</td><td>5 series × 20 reps · 45s descanso</td><td>EPOC: sigues quemando calorías 2–3h después</td></tr>
+        <tr><td>3</td><td>4 series × 25 reps · 30s descanso</td><td>Cardio + fuerza + core en un solo movimiento</td></tr>
+        <tr><td>4+</td><td>2×50 o 100 seguidos</td><td>Máxima eficiencia metabólica</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:10px;font-size:12px;color:var(--muted);">💡 <strong style="color:var(--text);">Después de los burpees:</strong> espera 30–45 min antes de comer. El ayuno extendido post-ejercicio maximiza la quema de grasa.</div>
+  </div>
+
+  <h3>⚡ Rutina TikTok — ONE KB · 6 MOVES · 15 MIN <span style="font-size:11px;font-weight:400;color:var(--muted);">@deee_lab · Sábados</span></h3>
+  <div class="ex-grid">
+
+    <div class="ex-card" style="border-color:rgba(34,197,94,0.3);">
+      <div class="ex-img-placeholder" style="background:linear-gradient(135deg,#0a1a0f,#0d1f0d);">
+        <div class="ex-emoji">🏔️</div>
+        <div class="ex-pname" style="color:var(--green);">SQUAT OVER SHOULDER</div>
+        <div style="font-size:9px;color:#3a5a3a;margin-top:4px;text-align:center;padding:0 8px;">YT: "squat over shoulder kettlebell"</div>
+      </div>
+      <div class="ex-info">
+        <div class="ex-name">1. Squat Over Shoulder</div>
+        <div class="ex-muscle">Cuádriceps · Glúteos · Hombros · Cardio</div>
+        <div class="ex-sets" style="color:var(--green);">3 rondas · 30s trabajo · 30s descanso</div>
+        <div class="ex-tip">💡 Sentadilla completa → al subir, lanzas la KB al hombro alternando lados. Explosivo en la subida.</div>
+      </div>
+    </div>
+
+    <div class="ex-card" style="border-color:rgba(34,197,94,0.3);">
+      <div class="ex-img-placeholder" style="background:linear-gradient(135deg,#0a1a0f,#0d1f0d);">
+        <div class="ex-emoji">💪</div>
+        <div class="ex-pname" style="color:var(--green);">CURL TO FRONT RAISE</div>
+        <div style="font-size:9px;color:#3a5a3a;margin-top:4px;text-align:center;padding:0 8px;">YT: "curl to front raise dumbbell"</div>
+      </div>
+      <div class="ex-info">
+        <div class="ex-name">2. Curl to Front Raise</div>
+        <div class="ex-muscle">Bíceps · Deltoides anterior</div>
+        <div class="ex-sets" style="color:var(--green);">3 rondas · 30s trabajo · 30s descanso</div>
+        <div class="ex-tip">💡 Curl de bíceps completo y sin bajar la KB: elevación frontal hasta la altura de los ojos. Movimiento fluido.</div>
+      </div>
+    </div>
+
+    <div class="ex-card" style="border-color:rgba(34,197,94,0.3);">
+      <div class="ex-img-placeholder" style="background:linear-gradient(135deg,#0a1a0f,#0d1f0d);">
+        <div class="ex-emoji">⭕</div>
+        <div class="ex-pname" style="color:var(--green);">CLEAN TO HALO</div>
+        <div style="font-size:9px;color:#3a5a3a;margin-top:4px;text-align:center;padding:0 8px;">YT: "kettlebell clean to halo"</div>
+      </div>
+      <div class="ex-info">
+        <div class="ex-name">3. Clean to Halo</div>
+        <div class="ex-muscle">Cadena posterior · Oblicuos · Hombros</div>
+        <div class="ex-sets" style="color:var(--green);">3 rondas · 30s trabajo · 30s descanso</div>
+        <div class="ex-tip">💡 Clean para subir la KB → inmediatamente rodeas la cabeza en halo. Alterna dirección del halo cada rep.</div>
+      </div>
+    </div>
+
+    <div class="ex-card" style="border-color:rgba(34,197,94,0.3);">
+      <div class="ex-img-placeholder" style="background:linear-gradient(135deg,#0a1a0f,#0d1f0d);">
+        <div class="ex-emoji">🔼</div>
+        <div class="ex-pname" style="color:var(--green);">UPRIGHT ROW → SQUAT FRONT RAISE</div>
+        <div style="font-size:9px;color:#3a5a3a;margin-top:4px;text-align:center;padding:0 8px;">YT: "upright row to squat front raise"</div>
+      </div>
+      <div class="ex-info">
+        <div class="ex-name">4. Upright Row → Squat Front Raise</div>
+        <div class="ex-muscle">Trapecio · Deltoides · Cuádriceps · Full</div>
+        <div class="ex-sets" style="color:var(--green);">3 rondas · 30s trabajo · 30s descanso</div>
+        <div class="ex-tip">💡 Remo de pie (codos arriba) → bajas en sentadilla → subes con elevación frontal. Encadena los 3 sin parar.</div>
+      </div>
+    </div>
+
+    <div class="ex-card" style="border-color:rgba(34,197,94,0.3);">
+      <div class="ex-img-placeholder" style="background:linear-gradient(135deg,#0a1a0f,#0d1f0d);">
+        <div class="ex-emoji">🏹</div>
+        <div class="ex-pname" style="color:var(--green);">BENT-OVER ROW</div>
+        <div style="font-size:9px;color:#3a5a3a;margin-top:4px;text-align:center;padding:0 8px;">YT: "kettlebell bent over row"</div>
+      </div>
+      <div class="ex-info">
+        <div class="ex-name">5. Bent-Over Row</div>
+        <div class="ex-muscle">Espalda media · Dorsal · Bíceps · Core</div>
+        <div class="ex-sets" style="color:var(--green);">3 rondas · 30s trabajo · 30s descanso</div>
+        <div class="ex-tip">💡 Espalda paralela al suelo o a 45°. Jala el codo hacia atrás, no hacia arriba. Aprieta la espalda al llegar arriba.</div>
+      </div>
+    </div>
+
+    <div class="ex-card" style="border-color:rgba(34,197,94,0.3);">
+      <div class="ex-img-placeholder" style="background:linear-gradient(135deg,#0a1a0f,#0d1f0d);">
+        <div class="ex-emoji">🎯</div>
+        <div class="ex-pname" style="color:var(--green);">SEATED HALO PRESS OUT</div>
+        <div style="font-size:9px;color:#3a5a3a;margin-top:4px;text-align:center;padding:0 8px;">YT: "seated halo press out kettlebell"</div>
+      </div>
+      <div class="ex-info">
+        <div class="ex-name">6. Seated Halo Press Out</div>
+        <div class="ex-muscle">Core profundo · Oblicuos · Hombros · Estabilidad</div>
+        <div class="ex-sets" style="color:var(--green);">3 rondas · 30s trabajo · 30s descanso</div>
+        <div class="ex-tip">💡 Sentado en el suelo (pies levantados opcional). Halo completo → press al frente con brazos extendidos. Brutal para el core.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+  <h3>🔥 Kettlebell — Ejercicios Principales</h3>
+  <div class="ex-grid">
+
+    <div class="ex-card">
+      <div class="ex-img"><img src="KB Swing 2 manos.jpeg" alt="KB Swing a 2 manos" loading="lazy"></div>
+      <div class="ex-info">
+        <div class="ex-name">KB Swing (2 manos)</div>
+        <div class="ex-muscle">Glúteos · Isquiotibiales · Espalda baja · Cardio</div>
+        <div class="ex-sets">4 × 15 reps · 60s descanso</div>
+        <div class="ex-tip">💡 Empuje de CADERA, no sentadilla. La KB llega a altura de hombros. Rodillas levemente flexionadas.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img"><img src="Goblet Squat.jpeg" alt="Goblet Squat" loading="lazy"></div>
+      <div class="ex-info">
+        <div class="ex-name">Goblet Squat</div>
+        <div class="ex-muscle">Cuádriceps · Glúteos · Core</div>
+        <div class="ex-sets">4 × 12 reps · 60s descanso</div>
+        <div class="ex-tip">💡 KB al pecho, talones en el suelo. Rodillas siguen dirección de los dedos. Pecho arriba todo el tiempo.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img"><img src="KB Turkish Get-Up.jpeg" alt="KB Turkish Get-Up" loading="lazy"></div>
+      <div class="ex-info">
+        <div class="ex-name">Turkish Get-Up</div>
+        <div class="ex-muscle">Core completo · Hombro · Cadera · Full body</div>
+        <div class="ex-sets">3 × 5 c/lado · 75s descanso</div>
+        <div class="ex-tip">💡 El ejercicio más completo del plan. LENTO y controlado. Ojo siempre en la KB. Empieza con poco peso.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img"><img src="KB Clean.jpeg" alt="KB Clean" loading="lazy"></div>
+      <div class="ex-info">
+        <div class="ex-name">KB Clean</div>
+        <div class="ex-muscle">Cadena posterior · Agarre · Antebrazos</div>
+        <div class="ex-sets">4 × 8 c/lado · 60s descanso</div>
+        <div class="ex-tip">💡 KB sube pegada al cuerpo. No dejes que golpee el antebrazo. El codo llega alto antes de girar.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img-placeholder">
+        <div class="ex-emoji">🚜</div>
+        <div class="ex-pname">FARMER WALK</div>
+        <div style="font-size:9px;color:var(--muted-2);margin-top:4px;text-align:center;padding:0 8px;">Busca: "farmer walk kettlebell"</div>
+      </div>
+      <div class="ex-info">
+        <div class="ex-name">Farmer Walk</div>
+        <div class="ex-muscle">Trapecio · Core · Agarre · Postura</div>
+        <div class="ex-sets">4 × 30 metros · 60s descanso</div>
+        <div class="ex-tip">💡 Hombros atrás y abajo. Pasos firmes. El peso pesado es el punto: si es fácil, sube el KB.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img-placeholder">
+        <div class="ex-emoji">🚀</div>
+        <div class="ex-pname">KB THRUSTER</div>
+        <div style="font-size:9px;color:var(--muted-2);margin-top:4px;text-align:center;padding:0 8px;">Busca: "kettlebell thruster"</div>
+      </div>
+      <div class="ex-info">
+        <div class="ex-name">KB Thruster</div>
+        <div class="ex-muscle">Cuádriceps · Hombros · Glúteos · Cardio</div>
+        <div class="ex-sets">4 × 8 reps · 75s descanso</div>
+        <div class="ex-tip">💡 Squat + press en un solo movimiento explosivo. La cadera genera la fuerza para el press arriba.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img"><img src="KB Swing 1 mano.jpeg" alt="KB Swing a 1 mano" loading="lazy"></div>
+      <div class="ex-info">
+        <div class="ex-name">KB Swing (1 mano)</div>
+        <div class="ex-muscle">Glúteos · Isquios · Cadena posterior · Agarre</div>
+        <div class="ex-sets">4 × 12 c/lado · 60s descanso</div>
+        <div class="ex-tip">💡 Igual que el swing a 2 manos pero unilateral: más demanda de core anti-rotación. Mantén los hombros nivelados.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img"><img src="KB Romanian Deadlift.jpeg" alt="KB Romanian Deadlift" loading="lazy"></div>
+      <div class="ex-info">
+        <div class="ex-name">KB Romanian Deadlift</div>
+        <div class="ex-muscle">Isquiotibiales · Glúteos · Espalda baja</div>
+        <div class="ex-sets">4 × 10 reps · 60s descanso</div>
+        <div class="ex-tip">💡 Bisagra de cadera con piernas casi rectas. La KB baja pegada a las piernas. Espalda neutra, nunca redondeada.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img"><img src="KB Row 1 brazo.jpeg" alt="KB Row a 1 brazo" loading="lazy"></div>
+      <div class="ex-info">
+        <div class="ex-name">KB Row (1 brazo)</div>
+        <div class="ex-muscle">Dorsal · Espalda media · Bíceps · Core</div>
+        <div class="ex-sets">4 × 10 c/lado · 60s descanso</div>
+        <div class="ex-tip">💡 Apóyate con la otra mano. Jala el codo hacia la cadera, no hacia afuera. Aprieta la escápula arriba.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img"><img src="KB Press militar.jpeg" alt="KB Press militar" loading="lazy"></div>
+      <div class="ex-info">
+        <div class="ex-name">KB Press Militar</div>
+        <div class="ex-muscle">Hombros · Tríceps · Core</div>
+        <div class="ex-sets">4 × 10 reps · 60s descanso</div>
+        <div class="ex-tip">💡 De pie, core apretado. Empuja la KB recto arriba sin arquear la espalda. Bloquea el codo al final.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img"><img src="Pushup con peso en espalda.jpeg" alt="Push-up con peso en la espalda" loading="lazy"></div>
+      <div class="ex-info">
+        <div class="ex-name">Push-up con Peso</div>
+        <div class="ex-muscle">Pecho · Tríceps · Core</div>
+        <div class="ex-sets">4 × 12 reps · 60s descanso</div>
+        <div class="ex-tip">💡 Coloca un disco o KB sobre la espalda alta. Cuerpo en línea recta, baja el pecho casi al suelo.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+  <h3>🎯 Core Frontal con Peso</h3>
+  <div class="ex-grid">
+
+    <div class="ex-card">
+      <div class="ex-img"><img src="AB WHEEL ROLLOUT.jpg" alt="Ab Wheel Rollout" loading="lazy"></div>
+      <div class="ex-info">
+        <div class="ex-name">Ab Wheel Rollout</div>
+        <div class="ex-muscle">Recto abdominal · Serrato · Core profundo</div>
+        <div class="ex-sets">4 × 8–12 reps</div>
+        <div class="ex-tip">💡 El rey del abdomen. Semanas 1–2: de rodillas. Semanas 3–4: piernas rectas. No arquees la espalda al extenderte.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img"><img src="Hollow Body Hold.jpeg" alt="Hollow Body Hold" loading="lazy"></div>
+      <div class="ex-info">
+        <div class="ex-name">Hollow Body Hold</div>
+        <div class="ex-muscle">Transverso abdominal · Core profundo</div>
+        <div class="ex-sets">3 × 30–45 segundos</div>
+        <div class="ex-tip">💡 Lumbar PEGADA al suelo. Piernas y brazos extendidos a 15cm del suelo. Respiración normal. Clave para todo lo demás.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img-placeholder">
+        <div class="ex-emoji">🐛</div>
+        <div class="ex-pname">DEAD BUG</div>
+        <div style="font-size:9px;color:var(--muted-2);margin-top:4px;text-align:center;padding:0 8px;">Busca: "dead bug exercise core"</div>
+      </div>
+      <div class="ex-info">
+        <div class="ex-name">Dead Bug</div>
+        <div class="ex-muscle">Core estabilizador · Recto abdominal</div>
+        <div class="ex-sets">3 × 12 c/lado · lento</div>
+        <div class="ex-tip">💡 Extiende brazo opuesto a pierna opuesta. La espalda baja NO se despega del suelo. Movimiento controlado = efectivo.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img-placeholder">
+        <div class="ex-emoji">🦅</div>
+        <div class="ex-pname">LEG RAISE</div>
+        <div style="font-size:9px;color:var(--muted-2);margin-top:4px;text-align:center;padding:0 8px;">Busca: "hanging leg raise tutorial"</div>
+      </div>
+      <div class="ex-info">
+        <div class="ex-name">Leg Raise Colgado</div>
+        <div class="ex-muscle">Bajo abdomen · Iliopsoas · Flexores</div>
+        <div class="ex-sets">3 × 12–15 reps</div>
+        <div class="ex-tip">💡 Fase 1: rodillas dobladas. Fase 3+: piernas rectas. No uses impulso. Sube lento, baja más lento aún.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+  <h3>🌀 Oblicuos & Laterales con KB/Mancuerna</h3>
+  <div class="ex-grid">
+
+    <div class="ex-card">
+      <div class="ex-img"><img src="KB Windmill.jpeg" alt="KB Windmill" loading="lazy"></div>
+      <div class="ex-info">
+        <div class="ex-name">KB Windmill</div>
+        <div class="ex-muscle">Oblicuos · Estabilizadores de cadera · Hombro</div>
+        <div class="ex-sets">3 × 8 c/lado · 60s descanso</div>
+        <div class="ex-tip">💡 KB arriba, mira la KB todo el tiempo. Baja inclinando la cadera hacia el lado contrario. Peso ligero al inicio.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img-placeholder">
+        <div class="ex-emoji">📐</div>
+        <div class="ex-pname">SIDE BEND KB</div>
+        <div style="font-size:9px;color:var(--muted-2);margin-top:4px;text-align:center;padding:0 8px;">Busca: "dumbbell side bend obliques"</div>
+      </div>
+      <div class="ex-info">
+        <div class="ex-name">KB/Mancuerna Side Bend</div>
+        <div class="ex-muscle">Oblicuos laterales · Cuadrado lumbar</div>
+        <div class="ex-sets">3 × 15 c/lado · 45s descanso</div>
+        <div class="ex-tip">💡 Solo UN lado cargado. El peso jalona hacia abajo, tú resistes con el oblicuo. Rango completo de movimiento.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img-placeholder">
+        <div class="ex-emoji">🔄</div>
+        <div class="ex-pname">RUSSIAN TWIST</div>
+        <div style="font-size:9px;color:var(--muted-2);margin-top:4px;text-align:center;padding:0 8px;">Busca: "russian twist with weight"</div>
+      </div>
+      <div class="ex-info">
+        <div class="ex-name">Russian Twist con KB</div>
+        <div class="ex-muscle">Oblicuos · Recto abdominal · Rotadores</div>
+        <div class="ex-sets">3 × 20 (10 c/lado) · 45s</div>
+        <div class="ex-tip">💡 Talones levantados para más intensidad. Rota desde el tronco, no solo los brazos. KB toca el suelo a cada lado.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img-placeholder">
+        <div class="ex-emoji">⭕</div>
+        <div class="ex-pname">KB HALO</div>
+        <div style="font-size:9px;color:var(--muted-2);margin-top:4px;text-align:center;padding:0 8px;">Busca: "kettlebell halo exercise"</div>
+      </div>
+      <div class="ex-info">
+        <div class="ex-name">KB Halo</div>
+        <div class="ex-muscle">Oblicuos · Hombros · Core rotatorio</div>
+        <div class="ex-sets">3 × 10 c/dirección · 30s</div>
+        <div class="ex-tip">💡 KB rodea la cabeza en círculo. Core apretado, caderas quietas. Solo se mueve el tronco superior.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img-placeholder">
+        <div class="ex-emoji">🤸</div>
+        <div class="ex-pname">PLANK TOQUE</div>
+        <div style="font-size:9px;color:var(--muted-2);margin-top:4px;text-align:center;padding:0 8px;">Busca: "plank shoulder tap anti-rotation"</div>
+      </div>
+      <div class="ex-info">
+        <div class="ex-name">Plank Toque de Hombro</div>
+        <div class="ex-muscle">Core antirotatorio · Oblicuos · Estabilidad</div>
+        <div class="ex-sets">3 × 20 toques · 30s descanso</div>
+        <div class="ex-tip">💡 Las caderas NO rotan. Pies más separados = más fácil. Agrega peso en la espalda (Fase 3+) para hacerlo brutal.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <div class="ex-img-placeholder">
+        <div class="ex-emoji">🎯</div>
+        <div class="ex-pname">SUITCASE CARRY</div>
+        <div style="font-size:9px;color:var(--muted-2);margin-top:4px;text-align:center;padding:0 8px;">Busca: "suitcase carry obliques core"</div>
+      </div>
+      <div class="ex-info">
+        <div class="ex-name">Suitcase Carry (Maletín)</div>
+        <div class="ex-muscle">Oblicuos · Core lateral · Cuadrado lumbar</div>
+        <div class="ex-sets">3 × 30m c/lado · 45s</div>
+        <div class="ex-tip">💡 Como Farmer Walk pero SOLO 1 mano. El cuerpo intenta inclinarse, tú resistes con el oblicuo opuesto. Muy subestimado.</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ===== CALENDARIO ===== -->
+<div class="section" id="tab-calendario">
+
+  <div class="alert warn">
+    <div class="alert-icon">📅</div>
+    <div><strong>☀️ = 100 burpees en ayunas TODOS los días (incluyendo días KB).</strong> <span style="color:var(--fire)">■ Rojo</span> = KB+Core · <span style="color:var(--purple)">■ Morado</span> = TikTok HIIT · <span style="color:var(--muted)">■ Gris</span> = Solo burpees+descanso · <span style="color:var(--yellow)">■ Amarillo</span> = China · <span style="color:var(--cyan)">■ Cyan</span> = BW activo</div>
+  </div>
+
+  <!-- JUNIO 2026 -->
+  <h3>Junio 2026 — Inicio</h3>
+  <div class="cal-week"><div class="cal-week-label">Semana 1 · Adaptación</div>
+  <div class="cal-days">
+    <div class="cal-day cal-rest"><div class="cal-day-name">DOM</div><div class="cal-day-num">21</div><div class="cal-day-tag">INICIO</div></div>
+    <div class="cal-day cal-kb"><div class="cal-day-name">LUN</div><div class="cal-day-num">22</div><div class="cal-day-tag">☀️+KB+Core</div></div>
+    <div class="cal-day cal-active"><div class="cal-day-name">MAR</div><div class="cal-day-num">23</div><div class="cal-day-tag">☀️ ayunas</div></div>
+    <div class="cal-day cal-kb"><div class="cal-day-name">MIÉ</div><div class="cal-day-num">24</div><div class="cal-day-tag">☀️+KB+Lat</div></div>
+    <div class="cal-day cal-active"><div class="cal-day-name">JUE</div><div class="cal-day-num">25</div><div class="cal-day-tag">☀️ ayunas</div></div>
+    <div class="cal-day cal-kb"><div class="cal-day-name">VIE</div><div class="cal-day-num">26</div><div class="cal-day-tag">☀️+KB+Core</div></div>
+    <div class="cal-day cal-hiit"><div class="cal-day-name">SÁB</div><div class="cal-day-num">27</div><div class="cal-day-tag">☀️+TikTok</div></div>
+  </div></div>
+
+  <div class="cal-week"><div class="cal-week-label">Semana 2</div>
+  <div class="cal-days">
+    <div class="cal-day cal-rest"><div class="cal-day-name">DOM</div><div class="cal-day-num">28</div><div class="cal-day-tag">Descanso</div></div>
+    <div class="cal-day cal-kb"><div class="cal-day-name">LUN</div><div class="cal-day-num">29</div><div class="cal-day-tag">☀️+KB+Core</div></div>
+    <div class="cal-day cal-active"><div class="cal-day-name">MAR</div><div class="cal-day-num">30</div><div class="cal-day-tag">☀️ ayunas</div></div>
+    <div class="cal-day cal-rest" style="opacity:0.3"><div class="cal-day-name">MIÉ</div><div class="cal-day-num">—</div></div>
+    <div class="cal-day cal-rest" style="opacity:0.3"><div class="cal-day-name">JUE</div><div class="cal-day-num">—</div></div>
+    <div class="cal-day cal-rest" style="opacity:0.3"><div class="cal-day-name">VIE</div><div class="cal-day-num">—</div></div>
+    <div class="cal-day cal-rest" style="opacity:0.3"><div class="cal-day-name">SÁB</div><div class="cal-day-num">—</div></div>
+  </div></div>
+
+  <!-- JULIO 2026 -->
+  <h3>Julio 2026 — Pico KB + China</h3>
+  <div class="cal-week"><div class="cal-week-label">Sem 3 · Fase 1</div>
+  <div class="cal-days">
+    <div class="cal-day cal-rest"><div class="cal-day-name">DOM</div><div class="cal-day-num">1</div><div class="cal-day-tag">Descanso</div></div>
+    <div class="cal-day cal-kb"><div class="cal-day-name">LUN</div><div class="cal-day-num">6</div><div class="cal-day-tag">☀️+KB+Core</div></div>
+    <div class="cal-day cal-active"><div class="cal-day-name">MAR</div><div class="cal-day-num">7</div><div class="cal-day-tag">☀️ ayunas</div></div>
+    <div class="cal-day cal-kb"><div class="cal-day-name">MIÉ</div><div class="cal-day-num">8</div><div class="cal-day-tag">☀️+KB+Lat</div></div>
+    <div class="cal-day cal-active"><div class="cal-day-name">JUE</div><div class="cal-day-num">9</div><div class="cal-day-tag">☀️ ayunas</div></div>
+    <div class="cal-day cal-kb"><div class="cal-day-name">VIE</div><div class="cal-day-num">10</div><div class="cal-day-tag">☀️+KB+Core</div></div>
+    <div class="cal-day cal-hiit"><div class="cal-day-name">SÁB</div><div class="cal-day-num">11</div><div class="cal-day-tag">☀️+TikTok</div></div>
+  </div></div>
+
+  <div class="cal-week"><div class="cal-week-label">Sem 4 · Semana más fuerte antes de China</div>
+  <div class="cal-days">
+    <div class="cal-day cal-rest"><div class="cal-day-name">DOM</div><div class="cal-day-num">12</div><div class="cal-day-tag">Descanso</div></div>
+    <div class="cal-day cal-kb"><div class="cal-day-name">LUN</div><div class="cal-day-num">13</div><div class="cal-day-tag">☀️+KB 5×8</div></div>
+    <div class="cal-day cal-active"><div class="cal-day-name">MAR</div><div class="cal-day-num">14</div><div class="cal-day-tag">☀️ ayunas</div></div>
+    <div class="cal-day cal-kb"><div class="cal-day-name">MIÉ</div><div class="cal-day-num">15</div><div class="cal-day-tag">☀️+KB+Lat</div></div>
+    <div class="cal-day cal-active"><div class="cal-day-name">JUE</div><div class="cal-day-num">16</div><div class="cal-day-tag">☀️ ayunas</div></div>
+    <div class="cal-day cal-kb"><div class="cal-day-name">VIE</div><div class="cal-day-num">17</div><div class="cal-day-tag">☀️+KB PEAK</div></div>
+    <div class="cal-day cal-rest"><div class="cal-day-name">SÁB</div><div class="cal-day-num">18</div><div class="cal-day-tag">Deload</div></div>
+  </div></div>
+
+  <div class="cal-week"><div class="cal-week-label">✈️ CHINA — 20–31 Jul</div>
+  <div class="cal-days">
+    <div class="cal-day cal-rest"><div class="cal-day-name">DOM</div><div class="cal-day-num">19</div><div class="cal-day-tag">Pack</div></div>
+    <div class="cal-day cal-china"><div class="cal-day-name">LUN</div><div class="cal-day-num">20</div><div class="cal-day-tag">✈ Vuelo</div></div>
+    <div class="cal-day cal-china"><div class="cal-day-name">MAR</div><div class="cal-day-num">21</div><div class="cal-day-tag">BW hotel</div></div>
+    <div class="cal-day cal-china"><div class="cal-day-name">MIÉ</div><div class="cal-day-num">22</div><div class="cal-day-tag">HIIT BW</div></div>
+    <div class="cal-day cal-china"><div class="cal-day-name">JUE</div><div class="cal-day-num">23</div><div class="cal-day-tag">BW hotel</div></div>
+    <div class="cal-day cal-china"><div class="cal-day-name">VIE</div><div class="cal-day-num">24</div><div class="cal-day-tag">50 burp</div></div>
+    <div class="cal-day cal-china"><div class="cal-day-name">SÁB</div><div class="cal-day-num">25</div><div class="cal-day-tag">HIIT BW</div></div>
+  </div></div>
+
+  <div class="cal-week">
+  <div class="cal-days">
+    <div class="cal-day cal-china"><div class="cal-day-name">DOM</div><div class="cal-day-num">26</div><div class="cal-day-tag">Explora</div></div>
+    <div class="cal-day cal-china"><div class="cal-day-name">LUN</div><div class="cal-day-num">27</div><div class="cal-day-tag">BW hotel</div></div>
+    <div class="cal-day cal-china"><div class="cal-day-name">MAR</div><div class="cal-day-num">28</div><div class="cal-day-tag">HIIT BW</div></div>
+    <div class="cal-day cal-china"><div class="cal-day-name">MIÉ</div><div class="cal-day-num">29</div><div class="cal-day-tag">BW+core</div></div>
+    <div class="cal-day cal-china"><div class="cal-day-name">JUE</div><div class="cal-day-num">30</div><div class="cal-day-tag">Core+lat</div></div>
+    <div class="cal-day cal-china"><div class="cal-day-name">VIE</div><div class="cal-day-num">31</div><div class="cal-day-tag">✈ Regreso</div></div>
+    <div class="cal-day cal-rest" style="opacity:0.3"><div class="cal-day-name">SÁB</div><div class="cal-day-num">—</div></div>
+  </div></div>
+
+  <!-- AGOSTO -->
+  <h3>Agosto 2026 — Re-activación</h3>
+  <div class="cal-week"><div class="cal-week-label">Sem 1 Post-China · Moderada</div>
+  <div class="cal-days">
+    <div class="cal-day cal-rest"><div class="cal-day-name">DOM</div><div class="cal-day-num">1</div><div class="cal-day-tag">Jet lag</div></div>
+    <div class="cal-day cal-active"><div class="cal-day-name">LUN</div><div class="cal-day-num">2</div><div class="cal-day-tag">KB 3×10</div></div>
+    <div class="cal-day cal-rest"><div class="cal-day-name">MAR</div><div class="cal-day-num">3</div><div class="cal-day-tag">Caminata</div></div>
+    <div class="cal-day cal-active"><div class="cal-day-name">MIÉ</div><div class="cal-day-num">4</div><div class="cal-day-tag">KB 3×10</div></div>
+    <div class="cal-day cal-rest"><div class="cal-day-name">JUE</div><div class="cal-day-num">5</div><div class="cal-day-tag">Caminata</div></div>
+    <div class="cal-day cal-active"><div class="cal-day-name">VIE</div><div class="cal-day-num">6</div><div class="cal-day-tag">KB 3×10</div></div>
+    <div class="cal-day cal-hiit"><div class="cal-day-name">SÁB</div><div class="cal-day-num">7</div><div class="cal-day-tag">HIIT 20m</div></div>
+  </div></div>
+
+  <!-- SEP-OCT -->
+  <h3>Sep–Oct 2026 — Fase 4 Potencia</h3>
+  <div class="alert success">
+    <div class="alert-icon">💪</div>
+    <div>5 días/semana. Split Push/Pull/Legs/Rest/Full. Burpees reducen a 50/día. Este bloque es donde el físico cambia de verdad.</div>
+  </div>
+
+  <!-- NOV -->
+  <h3>Noviembre 2026 — Consolidación</h3>
+  <div class="alert info">
+    <div class="alert-icon">🏁</div>
+    <div>Volumen moderado, técnica perfecta. Mide tu progreso: % grasa, peso, fotos. Decides el siguiente ciclo de 6 meses.</div>
+  </div>
+
+</div>
+
+<!-- ===== CHINA ===== -->
+<div class="section" id="tab-china">
+
+  <div class="alert warn">
+    <div class="alert-icon">✈️</div>
+    <div><strong>20 Jul → 31 Jul · 11 días.</strong> Sin pesas. Los 100 burpees <strong>siguen en ayunas cada mañana</strong> — son tu ancla metabólica. Después del hotel: BW puro.</div>
+  </div>
+
+  <h3>Rutina Hotel — 35 min</h3>
+  <table class="ex-table">
+    <thead><tr><th>#</th><th>Ejercicio</th><th>Series × Reps</th><th>Músculo</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>100 Burpees (divididos 4×25)</td><td>4×25</td><td>Full body + cardio</td></tr>
+      <tr><td>2</td><td>Push-up pecho al suelo</td><td>4×20</td><td>Pecho · tríceps</td></tr>
+      <tr><td>3</td><td>Jump Squat</td><td>4×20</td><td>Cuádriceps · glúteos</td></tr>
+      <tr><td>4</td><td>Pike Push-up</td><td>3×15</td><td>Hombros</td></tr>
+      <tr><td>5</td><td>Reverse Lunge</td><td>3×15 c/lado</td><td>Glúteos · isquios</td></tr>
+      <tr style="background:rgba(245,196,0,0.04)"><td>CORE</td><td>Hollow Body Hold</td><td>3×40s</td><td>Core profundo</td></tr>
+      <tr style="background:rgba(245,196,0,0.04)"><td>CORE</td><td>Dead Bug</td><td>3×12 c/lado</td><td>Core estabilizador</td></tr>
+      <tr style="background:rgba(155,109,255,0.04)"><td>LAT</td><td>Russian Twist (sin peso, más velocidad)</td><td>3×30</td><td>Oblicuos</td></tr>
+      <tr style="background:rgba(155,109,255,0.04)"><td>LAT</td><td>Side Plank</td><td>3×30s c/lado</td><td>Oblicuos laterales</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="divider">
+  <h3>Rutina Parque (si hay barra)</h3>
+  <table class="ex-table">
+    <thead><tr><th>Ejercicio</th><th>Series × Reps</th></tr></thead>
+    <tbody>
+      <tr><td>Pull-up / Chin-up</td><td>5 × máximo</td></tr>
+      <tr><td>Leg Raise colgado</td><td>4×12</td></tr>
+      <tr><td>Dips en banca</td><td>4×15</td></tr>
+      <tr><td>Bulgarian Split Squat (banca)</td><td>4×12 c/lado</td></tr>
+      <tr><td>L-sit (suelo o barra)</td><td>3×15s</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="divider">
+  <h3>Plan 11 días</h3>
+  <table class="ex-table">
+    <thead><tr><th>Día</th><th>Sesión</th><th>Burpees</th></tr></thead>
+    <tbody>
+      <tr><td>D1 · 20 Jul</td><td>Llegada · Cuerpo completo ligero</td><td>50</td></tr>
+      <tr><td>D2</td><td>HIIT hotel completo</td><td>100</td></tr>
+      <tr><td>D3</td><td>Push+Pull parque o hotel</td><td>100</td></tr>
+      <tr><td>D4</td><td>Descanso activo · caminata 45 min</td><td>50</td></tr>
+      <tr><td>D5</td><td>Full body hotel intenso</td><td>100</td></tr>
+      <tr><td>D6</td><td>HIIT + core + laterales</td><td>100</td></tr>
+      <tr><td>D7</td><td>Descanso · stretching · explora la ciudad</td><td>50</td></tr>
+      <tr><td>D8</td><td>Full body hotel</td><td>100</td></tr>
+      <tr><td>D9</td><td>HIIT máximo + core</td><td>100</td></tr>
+      <tr><td>D10</td><td>Push+core+laterales</td><td>100</td></tr>
+      <tr><td>D11 · 31 Jul</td><td>Sesión suave · vuelo de regreso</td><td>30</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ===== TRABAJO REMOTO ===== -->
+<div class="section" id="tab-trabajo">
+
+  <div class="alert danger">
+    <div class="alert-icon">⚠️</div>
+    <div><strong>Sentarse 6–8h/día destruye tu progreso fitness</strong> aunque entrenes 1 hora. El sedentarismo activa genes de almacenamiento de grasa y apaga el metabolismo. La solución: movimiento frecuente durante el día, no solo en el gym.</div>
+  </div>
+
+  <h3>Tu Día Ideal — Trabajo Remoto + Fitness</h3>
+
+  <div class="time-block" style="border-color:rgba(255,77,46,0.5);">
+    <div class="time-block-header" style="background:var(--fire-dim);">
+      <span class="time-label" style="color:var(--fire);">05:45–06:20</span>
+      <span class="time-title">🔥 100 BURPEES EN AYUNAS — Prioridad #1</span>
+      <span class="time-chip" style="background:var(--fire-dim);color:var(--fire);">GRASA</span>
+    </div>
+    <div class="time-body"><ul>
+      <li>Antes de agua, antes de café, antes de todo. Glucógeno vacío = quemas grasa directamente.</li>
+      <li>Sem 1: 10×10 · Sem 2: 5×20 · Sem 3: 4×25 · Sem 4+: 2×50 o seguidos</li>
+      <li>Después: espera 30–45 min antes de comer (maximiza quema post-ejercicio)</li>
+    </ul></div>
+  </div>
+
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-label">06:20–06:30</span>
+      <span class="time-title">💧 Hidratación + movilidad articular</span>
+      <span class="time-chip" style="background:var(--yellow-dim);color:var(--yellow);">RECUPERACIÓN</span>
+    </div>
+    <div class="time-body"><ul>
+      <li>500ml agua · 5 min movilidad: cuello, hombros, caderas, tobillos</li>
+    </ul></div>
+  </div>
+
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-label">06:30–07:30</span>
+      <span class="time-title">🏋️ Entrenamiento KB + Core/Laterales</span>
+      <span class="time-chip" style="background:var(--fire-dim);color:var(--fire);">ENTRENO</span>
+    </div>
+    <div class="time-body"><ul>
+      <li>Lunes/Miércoles/Viernes: KB + Core/Laterales integrado (~55 min)</li>
+      <li>Sábado: Rutina TikTok 6 Moves + Finisher HIIT (~35 min)</li>
+      <li>Martes/Jueves: solo recuperación activa (ya hiciste los burpees)</li>
+    </ul></div>
+  </div>
+
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-label">07:30–08:00</span>
+      <span class="time-title">🍳 Primera comida post-entreno</span>
+      <span class="time-chip" style="background:var(--green-dim);color:var(--green);">NUTRICIÓN</span>
+    </div>
+    <div class="time-body"><ul>
+      <li>Proteína alta + carbohidrato complejo</li>
+      <li>Ducha · preparación para trabajo</li>
+    </ul></div>
+  </div>
+
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-label">08:00–09:30</span>
+      <span class="time-title">💻 Trabajo bloque 1 — Deep Work</span>
+      <span class="time-chip" style="background:var(--cyan-dim);color:var(--cyan);">TRABAJO</span>
+    </div>
+    <div class="time-body"><ul>
+      <li>La tarea más difícil del día aquí — cerebro en su pico</li>
+      <li>Notificaciones apagadas. Sin redes sociales.</li>
+    </ul></div>
+  </div>
+
+  <div class="time-block" style="border-color:rgba(0,229,200,0.4)">
+    <div class="time-block-header" style="background:var(--cyan-dim)">
+      <span class="time-label" style="color:var(--cyan)">09:30–09:35</span>
+      <span class="time-title">🏃 MICRO-BREAK #1 — 5 min activos</span>
+      <span class="time-chip" style="background:var(--cyan-dim);color:var(--cyan);">MOVIMIENTO</span>
+    </div>
+    <div class="time-body"><ul>
+      <li>10 sentadillas + 10 push-up + 10 hip hinge (deadlift sin peso)</li>
+      <li>Camina 2 min. Agua. De pie.</li>
+    </ul></div>
+  </div>
+
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-label">09:35–11:00</span>
+      <span class="time-title">💻 Trabajo bloque 2</span>
+      <span class="time-chip" style="background:var(--cyan-dim);color:var(--cyan);">TRABAJO</span>
+    </div>
+  </div>
+
+  <div class="time-block" style="border-color:rgba(0,229,200,0.4)">
+    <div class="time-block-header" style="background:var(--cyan-dim)">
+      <span class="time-label" style="color:var(--cyan)">11:00–11:08</span>
+      <span class="time-title">🏃 MICRO-BREAK #2 — 8 min</span>
+      <span class="time-chip" style="background:var(--cyan-dim);color:var(--cyan);">MOVIMIENTO</span>
+    </div>
+    <div class="time-body"><ul>
+      <li>20 KB swings (KB al lado del escritorio) + plank 1 min + caminata</li>
+      <li>O sin KB: 20 sentadillas + 10 push-up + rotación de caderas</li>
+    </ul></div>
+  </div>
+
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-label">11:08–12:30</span>
+      <span class="time-title">💻 Trabajo bloque 3 — Reuniones/Calls</span>
+      <span class="time-chip" style="background:var(--cyan-dim);color:var(--cyan);">TRABAJO</span>
+    </div>
+    <div class="time-body"><ul>
+      <li>Calls de pie si es posible (standing desk improvisado)</li>
+      <li>Toma notas de pie</li>
+    </ul></div>
+  </div>
+
+  <div class="time-block" style="border-color:rgba(0,229,200,0.4)">
+    <div class="time-block-header" style="background:var(--cyan-dim)">
+      <span class="time-label" style="color:var(--cyan)">12:30–12:45</span>
+      <span class="time-title">🏃 MICRO-BREAK #3 — 15 min (el más largo)</span>
+      <span class="time-chip" style="background:var(--cyan-dim);color:var(--cyan);">MOVIMIENTO</span>
+    </div>
+    <div class="time-body"><ul>
+      <li>Caminata al aire libre o en casa</li>
+      <li>10 KB swings + 10 goblet squat + 10 press</li>
+      <li>Stretching de cadera y espalda baja (la más afectada por estar sentado)</li>
+    </ul></div>
+  </div>
+
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-label">12:45–14:30</span>
+      <span class="time-title">💻 Trabajo bloque 4</span>
+      <span class="time-chip" style="background:var(--cyan-dim);color:var(--cyan);">TRABAJO</span>
+    </div>
+  </div>
+
+  <div class="time-block" style="border-color:rgba(0,229,200,0.4)">
+    <div class="time-block-header" style="background:var(--cyan-dim)">
+      <span class="time-label" style="color:var(--cyan)">14:30–14:38</span>
+      <span class="time-title">🏃 MICRO-BREAK #4</span>
+      <span class="time-chip" style="background:var(--cyan-dim);color:var(--cyan);">MOVIMIENTO</span>
+    </div>
+    <div class="time-body"><ul>
+      <li>Rotaciones de cadera · estiramiento de hip flexor (clave para quienes se sientan mucho)</li>
+      <li>10 push-up + 15 sentadillas + agua</li>
+    </ul></div>
+  </div>
+
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-label">14:30–17:00</span>
+      <span class="time-title">💻 Trabajo bloque 5 — Tareas menores</span>
+      <span class="time-chip" style="background:var(--cyan-dim);color:var(--cyan);">TRABAJO</span>
+    </div>
+  </div>
+
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-label">17:00–17:30</span>
+      <span class="time-title">🍽️ Segunda comida</span>
+      <span class="time-chip" style="background:var(--green-dim);color:var(--green);">NUTRICIÓN</span>
+    </div>
+    <div class="time-body"><ul>
+      <li>Proteína + grasa saludable + vegetal</li>
+      <li>Menos carbohidrato que la mañana</li>
+    </ul></div>
+  </div>
+
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-label">17:30–21:00</span>
+      <span class="time-title">🌅 Tiempo personal / proyectos propios</span>
+      <span class="time-chip" style="background:var(--purple-dim);color:var(--purple);">PERSONAL</span>
+    </div>
+    <div class="time-body"><ul>
+      <li>Contenido TikTok/Shorts · proyectos freelance</li>
+      <li>Si no entrenaste en la mañana: aquí van los 100 burpees</li>
+    </ul></div>
+  </div>
+
+  <div class="time-block">
+    <div class="time-block-header">
+      <span class="time-label">21:00–22:00</span>
+      <span class="time-title">🌙 Wind-down</span>
+      <span class="time-chip" style="background:var(--purple-dim);color:var(--purple);">DESCANSO</span>
+    </div>
+    <div class="time-body"><ul>
+      <li>10 min stretching nocturno (caderas, espalda, cuello)</li>
+      <li>Sin pantallas 30 min antes de dormir</li>
+      <li>Sueño mínimo 7h — sin sueño no hay progreso</li>
+    </ul></div>
+  </div>
+
+  <hr class="divider">
+
+  <h3>Protocolo Micro-Breaks — Resumen Visual</h3>
+  <p>Cada 90 minutos de trabajo = 5–10 min de movimiento. Esto multiplica la quema de calorías del día.</p>
+  <div class="pomo-row">
+    <div class="pomo-block pomo-work">💻</div>
+    <div class="pomo-block pomo-work">💻</div>
+    <div class="pomo-block pomo-work">💻</div>
+    <div class="pomo-block pomo-move">🏃</div>
+    <div class="pomo-block pomo-work">💻</div>
+    <div class="pomo-block pomo-work">💻</div>
+    <div class="pomo-block pomo-work">💻</div>
+    <div class="pomo-block pomo-move">🏃</div>
+    <div class="pomo-block pomo-work">💻</div>
+    <div class="pomo-block pomo-work">💻</div>
+    <div class="pomo-block pomo-work">💻</div>
+    <div class="pomo-block pomo-move">🏃</div>
+    <div class="pomo-block pomo-work">💻</div>
+    <div class="pomo-block pomo-rest">🌙</div>
+  </div>
+  <div style="display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--muted);">
+    <span>💻 = 30 min trabajo</span>
+    <span>🏃 = 5-8 min movimiento</span>
+    <span>🌙 = Fin del día</span>
+  </div>
+
+  <hr class="divider">
+
+  <h3>Ejercicios de Micro-Break (sin salir del cuarto)</h3>
+  <table class="ex-table">
+    <thead><tr><th>Ejercicio</th><th>Reps</th><th>Beneficio</th></tr></thead>
+    <tbody>
+      <tr><td>Sentadilla profunda</td><td>15</td><td>Activa glúteos dormidos</td></tr>
+      <tr><td>Hip hinge (deadlift sin peso)</td><td>15</td><td>Desactiva tensión lumbar</td></tr>
+      <tr><td>Rotación de cadera en pie</td><td>10 c/lado</td><td>Movilidad hip flexor</td></tr>
+      <tr><td>Push-up</td><td>15</td><td>Activa pecho/hombros entumecidos</td></tr>
+      <tr><td>KB Swing 1 mano (20 reps)</td><td>20 c/lado</td><td>Cardio en 2 min + glúteos</td></tr>
+      <tr><td>Estiramiento de psoasilíaco</td><td>60s c/lado</td><td>Clave: el psoas se acorta al sentarse</td></tr>
+      <tr><td>Neck rolls + shoulder rolls</td><td>10 c/dir</td><td>Tensión de cuello/trapecio</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="divider">
+  <div class="alert success">
+    <div class="alert-icon">✅</div>
+    <div><strong>Setup físico recomendado para trabajo remoto:</strong> Coloca la KB al lado del escritorio. Una alarma cada 90 min = micro-break. En 8h de trabajo haciendo esto quemas 200–350 calorías extra al día solo con los breaks. En un mes son ~0.5kg de grasa extra perdida sin tocar la dieta.</div>
+  </div>
+
+</div>
+
+<!-- ===== NUTRICIÓN ===== -->
+<div class="section" id="tab-nutricion">
+  <div class="alert warn">
+    <div class="alert-icon">⚠️</div>
+    <div>2 comidas/día + alto volumen de ejercicio: <strong>mínimo 1.6g proteína × kg de peso corporal</strong>. Sin eso, perdes músculo en vez de grasa.</div>
+  </div>
+
+  <h3>Estructura de 2 comidas</h3>
+  <table class="ex-table">
+    <thead><tr><th>Comida</th><th>Horario</th><th>Qué comer</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Comida 1</strong></td><td>30–60 min post-entreno (≈7:30)</td><td>Proteína alta + carbohidrato complejo + vegetal. Ej: arroz + pollo + ensalada.</td></tr>
+      <tr><td><strong>Comida 2</strong></td><td>17:00–18:00</td><td>Proteína + grasa saludable + vegetal. Menos carbo. Ej: carne/pescado + aguacate + brócoli.</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="divider">
+  <h3>Suplementos básicos</h3>
+  <table class="ex-table">
+    <thead><tr><th>Suplemento</th><th>Dosis</th><th>Cuándo</th></tr></thead>
+    <tbody>
+      <tr><td>Creatina monohidrato</td><td>5g/día</td><td>Con cualquier comida, todos los días</td></tr>
+      <tr><td>Proteína whey</td><td>1 scoop</td><td>Post-entreno si la comida tarda</td></tr>
+      <tr><td>Magnesio glicinato</td><td>300mg</td><td>Antes de dormir</td></tr>
+      <tr><td>Vitamina D3 + K2</td><td>2000 IU</td><td>Con la primera comida</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div><!-- /content -->
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+
+  // Centrar el tab activo dentro de la barra (móvil)
+  var tabs = btn.parentElement;
+  tabs.scrollTo({left: btn.offsetLeft - tabs.clientWidth/2 + btn.clientWidth/2, behavior:'smooth'});
+
+  // Si el usuario está scrolleado dentro del contenido, volver al inicio (bajo la barra sticky)
+  var content = document.querySelector('.content');
+  var top = content.offsetTop - tabs.offsetHeight;
+  if (window.scrollY > top) window.scrollTo({top: top, behavior:'smooth'});
+}
+</script>
+<script>
+(function(){
+  // ---------- IMÁGENES DISPONIBLES ----------
+  var IMG = {
+    swing2:'KB Swing 2 manos.jpeg', swing1:'KB Swing 1 mano.jpeg',
+    goblet:'Goblet Squat.jpeg', tgu:'KB Turkish Get-Up.jpeg', clean:'KB Clean.jpeg',
+    rdl:'KB Romanian Deadlift.jpeg', row:'KB Row 1 brazo.jpeg', press:'KB Press militar.jpeg',
+    pushw:'Pushup con peso en espalda.jpeg', hollow:'Hollow Body Hold.jpeg', windmill:'KB Windmill.jpeg',
+    abwheel:'AB WHEEL ROLLOUT.jpg', burpees:'Burpees.webp'
+  };
+  function slug(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');}
+  function ex(o){o.key=o.key||slug(o.name);return o;}
+
+  var BURPEES = ex({name:'100 Burpees en ayunas', sets:'Sem1 10×10 · Sem2 5×20 · Sem3 4×25', muscle:'Full body · Cardio · Quema de grasa', tip:'Lo PRIMERO al despertar, antes de comer. Glucógeno vacío = quemás grasa directo. Esperá 30–45 min antes de desayunar.', img:IMG.burpees, emoji:'☀️', chip:'kb', chipLabel:'AYUNAS'});
+  function REST(min){return [
+    ex({name:'Caminata '+min+' min', sets:min+' min · ritmo suave', muscle:'Recuperación · Cardio ligero', tip:'Mantené el cuerpo en movimiento sin fatiga. Recuperás y seguís quemando grasa.', emoji:'🚶', chip:'bw', chipLabel:'CARDIO'}),
+    ex({name:'Movilidad articular', sets:'5–10 min', muscle:'Caderas · Hombros · Tobillos', tip:'Rotaciones suaves. Clave si trabajás sentado muchas horas.', emoji:'🧘', chip:'core', chipLabel:'MOVILIDAD'})
+  ];}
+
+  var WEEK = {
+    1:{type:'Entreno fuerte', title:'Full Body A + Core Frontal', meta:'~50 min · KB + Core', accent:'var(--fire)', items:[
+      ex({name:'KB Swing (2 manos)', sets:'4 × 15 · 60s', muscle:'Glúteos · Isquios · Espalda baja · Cardio', tip:'Empuje de CADERA, no sentadilla. La KB llega a la altura de los hombros.', img:IMG.swing2, chip:'kb', chipLabel:'KB'}),
+      ex({name:'Goblet Squat', sets:'4 × 12 · 60s', muscle:'Cuádriceps · Glúteos · Core', tip:'KB al pecho, talones en el suelo. Pecho arriba todo el tiempo.', img:IMG.goblet, chip:'kb', chipLabel:'KB'}),
+      ex({name:'KB Row (1 brazo)', sets:'4 × 10 c/lado · 60s', muscle:'Dorsal · Espalda media · Bíceps', tip:'Jalá el codo hacia la cadera, no hacia afuera. Apretá la escápula arriba.', img:IMG.row, chip:'kb', chipLabel:'KB'}),
+      ex({name:'KB Press Militar', sets:'4 × 10 · 60s', muscle:'Hombros · Tríceps · Core', tip:'Empujá recto arriba sin arquear la espalda. Bloqueá el codo al final.', img:IMG.press, chip:'kb', chipLabel:'KB'}),
+      ex({name:'KB Turkish Get-Up', sets:'3 × 5 c/lado · 75s', muscle:'Core · Hombro · Full body', tip:'El más completo del plan. LENTO y controlado. Ojo siempre en la KB.', img:IMG.tgu, chip:'core', chipLabel:'CORE'}),
+      ex({name:'Hollow Body Hold', sets:'3 × 30s · 30s', muscle:'Transverso · Core profundo', tip:'Lumbar PEGADA al suelo. Piernas y brazos extendidos a 15cm.', img:IMG.hollow, chip:'core', chipLabel:'CORE'}),
+      ex({name:'Ab Wheel Rollout', sets:'4 × 8–12', muscle:'Recto abdominal · Serrato', tip:'Sem 1–2 de rodillas, Sem 3–4 piernas rectas. No arquees la espalda.', img:IMG.abwheel, chip:'core', chipLabel:'CORE'})
+    ]},
+    2:{type:'Recuperación', title:'Recuperación activa', meta:'20 min · Caminata + movilidad', accent:'var(--muted)', items:REST(20)},
+    3:{type:'Entreno fuerte', title:'Full Body B + Laterales', meta:'~50 min · KB + Oblicuos', accent:'var(--purple)', items:[
+      ex({name:'KB Swing (1 mano)', sets:'4 × 12 c/lado · 60s', muscle:'Glúteos · Isquios · Agarre', tip:'Unilateral: más demanda de core anti-rotación. Hombros nivelados.', img:IMG.swing1, chip:'kb', chipLabel:'KB'}),
+      ex({name:'KB Romanian Deadlift', sets:'4 × 10 · 60s', muscle:'Isquiotibiales · Glúteos · Espalda baja', tip:'Bisagra de cadera, piernas casi rectas. KB pegada a las piernas.', img:IMG.rdl, chip:'kb', chipLabel:'KB'}),
+      ex({name:'KB Clean', sets:'4 × 8 c/lado · 60s', muscle:'Cadena posterior · Agarre · Antebrazos', tip:'KB sube pegada al cuerpo. No dejes que golpee el antebrazo.', img:IMG.clean, chip:'kb', chipLabel:'KB'}),
+      ex({name:'Push-up con Peso', sets:'4 × 12 · 60s', muscle:'Pecho · Tríceps · Core', tip:'Disco o KB sobre la espalda alta. Cuerpo en línea recta.', img:IMG.pushw, chip:'kb', chipLabel:'KB'}),
+      ex({name:'KB Windmill', sets:'3 × 8 c/lado · 60s', muscle:'Oblicuos · Cadera · Hombro', tip:'KB arriba, miralá todo el tiempo. Peso ligero al inicio.', img:IMG.windmill, chip:'lat', chipLabel:'LAT'}),
+      ex({name:'KB Side Bend', sets:'3 × 15 c/lado · 45s', muscle:'Oblicuos laterales · Cuadrado lumbar', tip:'Solo UN lado cargado. Rango completo de movimiento.', emoji:'📐', chip:'lat', chipLabel:'LAT'}),
+      ex({name:'Russian Twist KB', sets:'3 × 20 · 45s', muscle:'Oblicuos · Rotadores', tip:'Talones levantados. Rotá desde el tronco, no solo los brazos.', emoji:'🔄', chip:'lat', chipLabel:'LAT'})
+    ]},
+    4:{type:'Recuperación', title:'Recuperación activa', meta:'20 min · Caminata + movilidad', accent:'var(--muted)', items:REST(20)},
+    5:{type:'Entreno fuerte', title:'Fuerza + Core 360°', meta:'~55 min · Fuerza', accent:'var(--cyan)', items:[
+      ex({name:'KB Front Squat', sets:'4 × 10 · 75s', muscle:'Cuádriceps · Glúteos · Core', tip:'KB en posición rack. Codos arriba, pecho firme.', emoji:'🦵', chip:'kb', chipLabel:'KB'}),
+      ex({name:'Farmer Walk pesado', sets:'4 × 30m · 60s', muscle:'Trapecio · Core · Agarre', tip:'Hombros atrás y abajo. Pasos firmes. El peso pesado es el punto.', emoji:'🚜', chip:'kb', chipLabel:'KB'}),
+      ex({name:'KB Thruster', sets:'4 × 8 · 75s', muscle:'Cuádriceps · Hombros · Cardio', tip:'Squat + press explosivo. La cadera genera la fuerza del press.', emoji:'🚀', chip:'kb', chipLabel:'KB'}),
+      ex({name:'Dead Bug', sets:'3 × 12 c/lado', muscle:'Core estabilizador', tip:'Brazo opuesto a pierna opuesta. La espalda baja NO se despega.', emoji:'🐛', chip:'core', chipLabel:'CORE'}),
+      ex({name:'Leg Raise colgado', sets:'3 × 12 · 45s', muscle:'Bajo abdomen · Flexores', tip:'Sin impulso. Subí lento, bajá más lento aún.', emoji:'🦅', chip:'core', chipLabel:'CORE'}),
+      ex({name:'KB Halo', sets:'3 × 10 c/dir', muscle:'Oblicuos · Hombros · Core rotatorio', tip:'KB rodea la cabeza. Caderas quietas, solo se mueve el tronco.', emoji:'⭕', chip:'lat', chipLabel:'LAT'}),
+      ex({name:'Plank toque de hombro', sets:'3 × 20 toques', muscle:'Core antirotatorio · Oblicuos', tip:'Las caderas NO rotan. Pies más separados = más fácil.', emoji:'🤸', chip:'lat', chipLabel:'LAT'})
+    ]},
+    6:{type:'Rutina TikTok', title:'ONE KB · 6 Moves + HIIT', meta:'~35 min · @deee_lab', accent:'var(--green)', items:[
+      ex({name:'Squat Over Shoulder', sets:'3 rondas · 30s / 30s', muscle:'Cuádriceps · Glúteos · Hombros', tip:'Sentadilla → al subir lanzás la KB al hombro alternando lados.', emoji:'🏔️', chip:'core', chipLabel:'TIKTOK'}),
+      ex({name:'Curl to Front Raise', sets:'3 rondas · 30s / 30s', muscle:'Bíceps · Deltoides anterior', tip:'Curl completo + elevación frontal sin bajar la KB. Fluido.', emoji:'💪', chip:'core', chipLabel:'TIKTOK'}),
+      ex({name:'Clean to Halo', sets:'3 rondas · 30s / 30s', muscle:'Cadena posterior · Oblicuos', tip:'Clean → rodeás la cabeza en halo. Alterná dirección.', emoji:'⭕', chip:'core', chipLabel:'TIKTOK'}),
+      ex({name:'Upright Row → Squat Front Raise', sets:'3 rondas · 30s / 30s', muscle:'Trapecio · Deltoides · Cuádriceps', tip:'Remo → sentadilla → elevación frontal. Encadená sin parar.', emoji:'🔼', chip:'core', chipLabel:'TIKTOK'}),
+      ex({name:'Bent-Over Row', sets:'3 rondas · 30s / 30s', muscle:'Espalda media · Dorsal · Core', tip:'Jalá el codo atrás, no arriba. Apretá la espalda arriba.', emoji:'🏹', chip:'core', chipLabel:'TIKTOK'}),
+      ex({name:'Seated Halo Press Out', sets:'3 rondas · 30s / 30s', muscle:'Core profundo · Oblicuos · Hombros', tip:'Sentado en el suelo. Halo + press al frente. Brutal para el core.', emoji:'🎯', chip:'core', chipLabel:'TIKTOK'}),
+      ex({name:'Finisher HIIT', sets:'3 rondas sin parar', muscle:'KB Swing×20 · Russian Twist×20 · Mountain Climber×30', tip:'Al terminar las 3 rondas TikTok. Sin descanso entre ejercicios.', emoji:'🔥', chip:'kb', chipLabel:'HIIT'})
+    ]},
+    0:{type:'Descanso', title:'Descanso total', meta:'Caminata 30 min · Estiramiento', accent:'var(--muted)', items:REST(30)}
+  };
+
+  var CHINA = {type:'China · Hotel', title:'Rutina Hotel BW', meta:'35 min · Sin pesas', accent:'var(--yellow)', items:[
+    ex({name:'Push-up pecho al suelo', sets:'4 × 20', muscle:'Pecho · Tríceps', tip:'El pecho casi toca el suelo. Cuerpo recto en línea.', emoji:'💥', chip:'bw', chipLabel:'BW'}),
+    ex({name:'Jump Squat', sets:'4 × 20', muscle:'Cuádriceps · Glúteos', tip:'Explosivo al subir, aterrizá suave doblando rodillas.', emoji:'🦿', chip:'bw', chipLabel:'BW'}),
+    ex({name:'Pike Push-up', sets:'3 × 15', muscle:'Hombros', tip:'Cadera arriba en V invertida. Empujá con los hombros.', emoji:'🔺', chip:'bw', chipLabel:'BW'}),
+    ex({name:'Reverse Lunge', sets:'3 × 15 c/lado', muscle:'Glúteos · Isquios', tip:'Paso atrás controlado. La rodilla casi toca el suelo.', emoji:'🚶', chip:'bw', chipLabel:'BW'}),
+    ex({name:'Hollow Body Hold', sets:'3 × 40s', muscle:'Core profundo', tip:'Lumbar pegada al suelo. Respiración normal.', img:IMG.hollow, chip:'core', chipLabel:'CORE'}),
+    ex({name:'Dead Bug', sets:'3 × 12 c/lado', muscle:'Core estabilizador', tip:'Espalda baja firme contra el suelo todo el rango.', emoji:'🐛', chip:'core', chipLabel:'CORE'}),
+    ex({name:'Russian Twist', sets:'3 × 30', muscle:'Oblicuos', tip:'Sin peso, más velocidad. Rotá desde el tronco.', emoji:'🔄', chip:'lat', chipLabel:'LAT'}),
+    ex({name:'Side Plank', sets:'3 × 30s c/lado', muscle:'Oblicuos laterales', tip:'Cuerpo en línea recta. Cadera arriba, no se cae.', emoji:'📐', chip:'lat', chipLabel:'LAT'})
+  ]};
+
+  function routineFor(iso){
+    var dow = new Date(iso+'T12:00:00').getDay();
+    var base = (iso >= '2026-07-20' && iso <= '2026-07-31') ? CHINA : WEEK[dow];
+    return Object.assign({}, base, {items:[BURPEES].concat(base.items)});
+  }
+
+  // ---------- STORE: SQLite (sql.js) con fallback a localStorage ----------
+  function SqliteStore(SQL){
+    var KEY='rutina_sqlite_v1';
+    var saved=localStorage.getItem(KEY);
+    var db = saved ? new SQL.Database(Uint8Array.from(atob(saved),function(c){return c.charCodeAt(0);})) : new SQL.Database();
+    db.run('CREATE TABLE IF NOT EXISTS completions(date TEXT, key TEXT, done INTEGER, updated_at TEXT, PRIMARY KEY(date,key));');
+    function persist(){var d=db.export(),s='';for(var i=0;i<d.length;i++)s+=String.fromCharCode(d[i]);localStorage.setItem(KEY,btoa(s));}
+    return {
+      engine:'SQLite (sql.js)',
+      getDone:function(date){var set=new Set();var res=db.exec('SELECT key FROM completions WHERE date=? AND done=1',[date]);if(res[0])res[0].values.forEach(function(r){set.add(r[0]);});return set;},
+      setDone:function(date,key,val){db.run('INSERT INTO completions(date,key,done,updated_at) VALUES(?,?,?,?) ON CONFLICT(date,key) DO UPDATE SET done=excluded.done, updated_at=excluded.updated_at',[date,key,val?1:0,new Date().toISOString()]);persist();}
+    };
+  }
+  function LocalStore(){
+    var KEY='rutina_local_v1', data;
+    try{data=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){data={};}
+    function persist(){localStorage.setItem(KEY,JSON.stringify(data));}
+    return {
+      engine:'localStorage',
+      getDone:function(date){var o=data[date]||{};return new Set(Object.keys(o).filter(function(k){return o[k];}));},
+      setDone:function(date,key,val){(data[date]=data[date]||{})[key]=val?1:0;persist();}
+    };
+  }
+  function initStore(){
+    if(typeof initSqlJs==='function'){
+      return initSqlJs({locateFile:function(f){return 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/'+f;}})
+        .then(function(SQL){return SqliteStore(SQL);})
+        .catch(function(e){console.warn('SQLite no disponible, uso localStorage:',e);return LocalStore();});
+    }
+    return Promise.resolve(LocalStore());
+  }
+
+  // ---------- UI ----------
+  var $=function(s){return document.querySelector(s);};
+  var store=null, selDate=null, selIdx=0, items=[];
+  function isoOf(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function todayISO(){return isoOf(new Date());}
+  function addDays(iso,n){var d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return isoOf(d);}
+
+  function renderDay(){
+    var r=routineFor(selDate); items=r.items;
+    var d=new Date(selDate+'T12:00:00');
+    $('#dWeek').textContent=d.toLocaleDateString('es-ES',{weekday:'long'});
+    $('#dDate').textContent=d.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+    $('#todayBtn').classList.toggle('is-today',selDate===todayISO());
+    var head=$('#routineHead'); head.style.setProperty('--accent',r.accent);
+    head.innerHTML='<div class="routine-type">'+r.type+'</div><div class="routine-title">'+r.title+'</div><div class="routine-meta">'+r.meta+'</div>';
+    if(selIdx>items.length-1) selIdx=0;
+    renderList();
+    selectExercise(selIdx,false);
+  }
+  function renderList(){
+    var done=store.getDone(selDate), nDone=0;
+    $('#exList').innerHTML=items.map(function(it,i){
+      var isDone=done.has(it.key); if(isDone)nDone++;
+      var thumb=it.img?'<span class="ex-row-thumb"><img src="'+it.img+'" alt="" loading="lazy"></span>':'<span class="ex-row-thumb">'+(it.emoji||'🏋️')+'</span>';
+      return '<div class="ex-row'+(isDone?' done':'')+(i===selIdx?' selected':'')+'" data-idx="'+i+'">'+
+        '<button class="ex-check'+(isDone?' checked':'')+'" aria-label="Marcar como hecho"></button>'+thumb+
+        '<div class="ex-row-body"><div class="ex-row-name">'+it.name+'</div><div class="ex-row-sets">'+it.sets+'</div></div>'+
+        '<span class="ex-row-chevron">›</span></div>';
+    }).join('');
+    renderProgress(nDone,items.length);
+  }
+  function renderProgress(n,total){
+    var pct=total?Math.round(n/total*100):0;
+    $('#progressWrap').innerHTML='<div class="progress-ring" style="--p:'+pct+'"><span>'+pct+'%</span></div>'+
+      '<div class="progress-text"><b>'+n+' / '+total+'</b> completados<br><span style="font-size:11px">'+(pct===100?'¡Día completo! 🔥':'Tocá un ejercicio para ver la imagen y marcarlo')+'</span></div>';
+  }
+  function selectExercise(i,openMobile){
+    selIdx=i; var it=items[i];
+    document.querySelectorAll('#exList .ex-row').forEach(function(r){r.classList.toggle('selected',+r.dataset.idx===i);});
+    var done=store.getDone(selDate).has(it.key);
+    var media=it.img?'<div class="detail-img"><img src="'+it.img+'" alt="'+it.name+'"></div>':'<div class="detail-img"><span class="detail-emoji">'+(it.emoji||'🏋️')+'</span></div>';
+    $('#detailPanel').innerHTML='<div class="detail-card">'+
+      '<button class="detail-close" id="detailClose">✕  Cerrar</button>'+media+
+      '<div class="detail-body">'+
+        '<div class="detail-chips"><span class="chip '+(it.chip||'kb')+'">'+(it.chipLabel||'')+'</span></div>'+
+        '<div class="detail-name">'+it.name+'</div>'+
+        '<div class="detail-sets">'+it.sets+'</div>'+
+        '<div class="detail-muscle">'+it.muscle+'</div>'+
+        '<div class="detail-tip">💡 '+it.tip+'</div>'+
+        '<button class="detail-done-btn'+(done?' is-done':'')+'" id="detailDone">'+(done?'✓ Hecho':'Marcar como hecho')+'</button>'+
+      '</div></div>';
+    if(openMobile){$('#detailPanel').classList.add('open');$('#detailBackdrop').classList.add('open');}
+  }
+  function closeDetail(){$('#detailPanel').classList.remove('open');$('#detailBackdrop').classList.remove('open');}
+  function toggleDone(i){
+    var it=items[i], cur=store.getDone(selDate).has(it.key);
+    store.setDone(selDate,it.key,!cur);
+    renderList();
+    document.querySelectorAll('#exList .ex-row').forEach(function(r){r.classList.toggle('selected',+r.dataset.idx===selIdx);});
+    if(i===selIdx){var btn=$('#detailDone');if(btn){var nd=!cur;btn.classList.toggle('is-done',nd);btn.textContent=nd?'✓ Hecho':'Marcar como hecho';}}
+  }
+  function wire(){
+    $('#prevDay').onclick=function(){selDate=addDays(selDate,-1);renderDay();};
+    $('#nextDay').onclick=function(){selDate=addDays(selDate,1);renderDay();};
+    $('#todayBtn').onclick=function(){selDate=todayISO();selIdx=0;renderDay();};
+    $('#exList').addEventListener('click',function(e){
+      var row=e.target.closest('.ex-row'); if(!row)return;
+      var i=+row.dataset.idx;
+      if(e.target.closest('.ex-check')) toggleDone(i); else selectExercise(i,true);
+    });
+    $('#detailPanel').addEventListener('click',function(e){
+      if(e.target.closest('#detailClose')) closeDetail();
+      else if(e.target.closest('#detailDone')) toggleDone(selIdx);
+    });
+    $('#detailBackdrop').onclick=closeDetail;
+  }
+  function start(){
+    initStore().then(function(s){
+      store=s; selDate=todayISO(); wire(); renderDay();
+      $('#storageNote').textContent='⛁ Tu progreso se guarda automáticamente en este navegador · motor: '+store.engine;
+    });
+  }
+  if(document.readyState!=='loading') start(); else document.addEventListener('DOMContentLoaded',start);
+})();
+</script>
+</body>
+</html>
